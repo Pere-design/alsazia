@@ -1,6 +1,5 @@
-# Alsazia low cost
+# Alsazia 
 
-Guida di viaggio per telefono che funziona offline.
 
 ## Pubblicare su GitHub Pages
 
