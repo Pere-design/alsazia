@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tre giorni in Alsazia</title>
+<meta name="claude:search" content="Guida di viaggio in italiano, pensata per il telefono, per tre giorni tra Lucerna, Munster, Riquewihr, Strasburgo e Colmar. Raccoglie luoghi da vedere, curiosità e posti per pranzare, con filtri, preferiti e un modulo per aggiungere i propri appunti. Viaggio di gruppo in pullman e a piedi, dal 3 al 5 gennaio 2027, con ritrovo, hotel a Munster, contatti d’emergenza e numero di camera. Barra in basso con Home, Preferiti, Pranzo, Chiesa e Spartiti; raccolta di spartiti in PDF o immagine da aprire sul telefono. Sezione Spiritualità con la Liturgia delle Ore in rito ambrosiano, i testi della Messa del giorno in una tendina e schede di approfondimento e riflessione condivise. In apertura, una foto della cattedrale di Strasburgo sotto la neve con il logo della comunità. Itinerario, diario di viaggio, travel planner.">
+<link rel="stylesheet" href="fonts/raleway.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e2e59">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alsazia">
+<style>#aggiungi,.add.sp-box{display:none!important}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a2248);--ink:light-dark(#0e2e59,#eef5ff);--soft:light-dark(#4a6283,#b5cdf0);--line:light-dark(#d5e2f3,#2a4a7a);--panel:light-dark(#eaf3ff,#163a6d);--red:light-dark(#0759c6,#70aeff);--teal:#205396}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Raleway,system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2{font-family:Raleway,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3,h4,p{margin:0}a{color:inherit;text-underline-offset:3px}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;display:flex;align-items:flex-end;min-height:min(86vh,760px);overflow:hidden;background:#0e2e59;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,46,89,.3),rgba(14,46,89,0) 22%,rgba(14,46,89,0) 42%,rgba(14,46,89,.9))}
+.hero .in{position:relative;z-index:1;width:100%;margin:0 auto;padding-block:40px 32px}
+.hero .logo{position:absolute;z-index:2;top:20px;left:50%;transform:translateX(-50%);width:clamp(64px,9vw,84px);height:auto;filter:drop-shadow(0 2px 10px rgba(14,46,89,.6))}
+.hero h1{font-size:clamp(42px,9vw,88px);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero p{max-width:44ch;margin-top:10px;font-size:18px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero .when{display:inline-block;margin-bottom:12px;padding:6px 12px;border-radius:20px;background:#70aeff;color:#0e2e59;font-weight:700;font-size:14px;letter-spacing:.03em}
+</style>
+<header class="hero">
+<img src="strasburgo.jpg" alt="La cattedrale di Strasburgo sotto la neve, vista da una via con case a graticcio e angeli luminosi di Natale" fetchpriority="high">
+<img class="logo" src="logo.png" alt="Logo della Comunità Pastorale S.Paolo VI" width="101" height="77">
+<div class="in"><span class="when">3–5 gennaio 2027</span><h1>Tre giorni in Alsazia</h1><p>Da Lucerna a Colmar, in pullman e a piedi: cosa vedere, cosa raccontarsi per strada e dove fermarsi a pranzo.</p></div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
+body{padding-bottom:88px}
+.tab{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;width:min(calc(100% - 24px),480px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:36px;
+ background:light-dark(rgba(255,255,255,.5),rgba(14,46,89,.45));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+ border:1px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.18));
+ box-shadow:inset 0 1px 1px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.25)),inset 0 -1px 2px rgba(14,46,89,.08),0 10px 30px rgba(14,46,89,.22),0 2px 6px rgba(14,46,89,.12)}
+.tab::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(to bottom,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12)),transparent 55%)}
+.tab button{position:relative;min-height:50px;border:0;border-radius:30px;background:none;display:grid;justify-items:center;align-content:center;gap:2px;padding:6px 2px 5px;font-size:11.5px;font-weight:600;color:light-dark(#205396,#d6e6ff);transition:background .25s,color .25s,transform .2s}
+.tab button:active{transform:scale(.94)}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tab .lg{display:block;width:38px;height:29px;background:currentColor;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.tab button[aria-current=true]{color:light-dark(#0759c6,#fff);background:light-dark(rgba(112,174,255,.28),rgba(112,174,255,.3));box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(7,89,198,.15),0 2px 8px rgba(7,89,198,.18)}
+.tab button:focus-visible{outline:2px solid #0759c6;outline-offset:-2px}
+@supports not (backdrop-filter:blur(1px)){.tab{background:light-dark(rgba(255,255,255,.94),rgba(14,46,89,.94))}}
+.nav div{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(8px,3.2vw)}
+.nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;border-bottom:4px solid transparent}
+.nav a.on{border-color:#70aeff}.nav a:focus-visible{outline-color:#fff;outline-offset:-4px}
+</style>
+<nav class="nav" aria-label="Tappe"><div><a href="#info">Info</a><a href="#lucerna">Lucerna</a><a href="#munster">Munster</a><a href="#riquewihr">Riquewihr</a><a href="#strasburgo">Strasburgo</a><a href="#colmar">Colmar</a><a href="#spirito">Spiritualità</a><a href="#spartiti">Spartiti</a><a href="#tavola">A tavola</a><a href="#pratico">Da sapere</a></div></nav>
+
+<style>
+.plan{padding-block:32px}
+.plan ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:22px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.plan li{border-top:3px solid var(--ink);padding-top:12px}
+.plan h2,.sec h2{font-size:clamp(32px,6vw,44px)}
+.plan h3{font-size:19px;margin-bottom:6px}.plan em{display:block;font-style:normal;color:var(--soft);font-size:15px;margin-top:8px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:28px}
+.flt button,.it a{border-radius:22px;font-weight:600;color:light-dark(#0759c6,#d6e6ff);
+ background:linear-gradient(to bottom,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16)),light-dark(rgba(112,174,255,.14),rgba(112,174,255,.08)));-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+ border:1px solid light-dark(rgba(112,174,255,.35),rgba(255,255,255,.18));
+ box-shadow:inset 0 1px 1px light-dark(#fff,rgba(255,255,255,.3)),inset 0 -1px 2px rgba(14,46,89,.08),0 4px 12px rgba(14,46,89,.12);transition:background .25s,transform .2s,box-shadow .25s}
+.flt button{min-height:44px;padding:0 18px}
+.flt button:active,.it a:active{transform:scale(.95)}
+.flt button[aria-pressed=true]{color:light-dark(#0759c6,#fff);background:linear-gradient(to bottom,light-dark(rgba(200,225,255,.95),rgba(112,174,255,.45)),light-dark(rgba(112,174,255,.45),rgba(7,89,198,.4)));box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 2px rgba(7,89,198,.2),0 4px 14px rgba(7,89,198,.25)}
+</style>
+<style>
+.info{padding-block:32px 0}
+.info dd a{font-weight:600;color:var(--red)}
+.info small{display:block;font-size:14px;color:var(--soft)}
+.info input{width:100%;max-width:220px;min-height:48px;margin-top:6px;padding:10px 12px;font-size:16px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg)}
+</style>
+<section class="info in sec" id="info"><h2>Info del viaggio</h2>
+<dl>
+<div><dt>Ritrovo</dt><dd>Domenica 3 gennaio, ore 5:30<br>Via Giovanni XXIII, Lonate Pozzolo<br><a href="https://www.google.com/maps/search/?api=1&query=Via%20Giovanni%20XXIII%2C%20Lonate%20Pozzolo">Apri in Google Maps</a></dd></div>
+<div><dt>Hotel</dt><dd>Brit Hotel Munster<br>1 rue de la Gare, Munster<br><a href="https://www.google.com/maps/search/?api=1&query=Brit%20Hotel%20Munster%2C%201%20rue%20de%20la%20Gare%2C%20Munster">Apri in Google Maps</a></dd></div>
+<div><dt>Telefono hotel</dt><dd><a href="tel:+33389773037">+33 3 89 77 30 37</a></dd></div>
+<div><dt>Emergenze</dt><dd>Elena Monguzzi<br><a href="tel:+393358230840">+39 335 823 0840</a><small>Per soccorsi: 112, in Svizzera e in Francia</small></dd></div>
+<div><dt><label for="camera">La mia camera</label></dt><dd><input id="camera" maxlength="20" placeholder="Numero" autocomplete="off"><small>Resta salvato solo su questo telefono.</small></dd></div>
+</dl></section>
+<section class="plan in">
+<h2>Il giro, giorno per giorno</h2>
+<ol>
+<li><h3>Domenica 3: Lucerna e Munster</h3><p>Ritrovo alle 5:30 a Lonate Pozzolo e partenza in pullman. Mattina e pranzo a Lucerna, poi verso la valle di Munster: cicogne, abbazia e notte al Brit Hotel.</p><em>Lonate Pozzolo – Lucerna: circa 3 ore. Lucerna – Munster: circa 2 ore e mezza</em></li>
+<li><h3>Lunedì 4: Riquewihr e Strasburgo</h3><p>Riquewihr al mattino, quando è ancora tranquillo, e pranzo in paese. Pomeriggio e sera a Strasburgo, tutto a piedi in centro, poi rientro in hotel a Munster.</p><em>Munster – Riquewihr: circa 45 minuti. Riquewihr – Strasburgo: circa 1 ora e un quarto. Strasburgo – Munster: circa 1 ora e mezza</em></li>
+<li><h3>Martedì 5: Colmar e rientro</h3><p>Mattina a piedi nella città vecchia: Maison Pfister, Koïfhus, Petite Venise. Pranzo lungo il canale, poi rientro in Italia. Attenzione: il martedì il museo Unterlinden è chiuso.</p><em>Munster – Colmar: circa 30 minuti. Colmar – Lonate Pozzolo: circa 4 ore e mezza</em></li>
+</ol>
+</section>
+<div class="in flt" role="group" aria-label="Filtra i contenuti">
+<button data-f="tutto" aria-pressed="true">Tutto</button><button data-f="luogo" aria-pressed="false">Luoghi</button><button data-f="curiosita" aria-pressed="false">Curiosità</button><button data-f="pranzo" aria-pressed="false">Pranzo</button><button data-f="pref" aria-pressed="false">Preferiti</button>
+</div>
+
+<style>
+.top{background:var(--c);color:var(--on)}
+.top .in{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:26px}
+.top h2{font-size:clamp(28px,7.5vw,64px)}.top p{margin:6px 0 24px;max-width:40ch}
+.top svg{flex:none;width:clamp(120px,30vw,340px);display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(14,46,89,.35))}
+.top svg *{stroke-linejoin:round;stroke-linecap:round}
+.mk [fill]:not([fill="none"]){fill:#fff}.mk [stroke]{stroke:#fff}
+.rim,.rim *{fill:none!important}.rim *{stroke:rgba(255,255,255,.5)!important;stroke-width:1.2!important}
+.body{padding-block:26px 44px;display:grid;gap:30px 44px}
+@media(min-width:820px){.body{grid-template-columns:1fr 1fr 1fr}.body.one{grid-template-columns:minmax(0,680px)}}
+.body h3{font-size:20px;margin-bottom:4px}
+.it{display:grid;grid-template-columns:1fr 44px;gap:0 8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.it h4{font-size:17px;line-height:1.3;padding-top:8px;overflow-wrap:anywhere}.it div{grid-column:1/-1;overflow-wrap:anywhere}
+.it small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.it a{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 16px;font-size:15px;text-decoration:none}
+.ic{width:44px;height:44px;border-radius:50%;padding:10px;color:light-dark(#0759c6,#d6e6ff);
+ background:linear-gradient(to bottom,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16)),light-dark(rgba(112,174,255,.14),rgba(112,174,255,.08)));-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+ border:1px solid light-dark(rgba(112,174,255,.35),rgba(255,255,255,.18));
+ box-shadow:inset 0 1px 1px light-dark(#fff,rgba(255,255,255,.3)),inset 0 -1px 2px rgba(14,46,89,.08),0 4px 12px rgba(14,46,89,.14);transition:background .25s,transform .2s,box-shadow .25s}
+.ic:active{transform:scale(.9)}
+.ic svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic[aria-pressed=true]{color:light-dark(#0759c6,#fff);background:linear-gradient(to bottom,light-dark(rgba(200,225,255,.95),rgba(112,174,255,.45)),light-dark(rgba(112,174,255,.45),rgba(7,89,198,.4)));box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 2px rgba(7,89,198,.2),0 4px 14px rgba(7,89,198,.25)}
+.ic[aria-pressed=true] svg{fill:currentColor}
+.mine{font-weight:400;font-size:14px;color:var(--red)}
+.none{color:var(--soft);padding-block:20px}
+</style>
+<main id="main"></main>
+
+<style>
+.add{background:var(--panel);padding-block:36px}
+.add form{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.add label{font-weight:600;display:grid;gap:5px}.add .w{grid-column:1/-1}
+.add input,.add select,.add textarea{width:100%;min-height:48px;padding:10px 12px;font-size:16px;font-weight:400;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg)}
+.add button{min-height:48px;border-radius:24px;padding:0 26px;justify-self:start;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(14,46,89,.35);
+ background:linear-gradient(to bottom,rgba(112,174,255,.92),rgba(7,89,198,.88) 55%,rgba(32,83,150,.92));-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+ border:1px solid rgba(255,255,255,.45);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -2px 3px rgba(14,46,89,.25),0 6px 16px rgba(7,89,198,.3);transition:transform .2s,box-shadow .25s,opacity .25s}
+.add button:active{transform:scale(.95)}
+.add button:disabled{opacity:.45;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+#msg{min-height:24px;font-weight:600}
+</style>
+<section class="add sec" id="aggiungi"><div class="in"><h2>Aggiungi una scoperta</h2><p>Un ristorante consigliato, un belvedere, una storia: finisce nella tappa giusta, e la vede chiunque abbia accesso alla pagina.</p>
+<form id="fm" autocomplete="off">
+<label for="f-stop">Tappa<select id="f-stop"></select></label>
+<label for="f-kind">Tipo<select id="f-kind"><option value="luogo">Luogo</option><option value="curiosita">Curiosità</option><option value="pranzo">Pranzo</option></select></label>
+<label for="f-title" class="w">Nome<input id="f-title" required maxlength="100"></label>
+<label for="f-note" class="w">Appunti<textarea id="f-note" rows="3" maxlength="800"></textarea></label>
+<button id="f-go" disabled>Aggiungi</button><p id="msg" class="w" role="status"></p>
+</form></div></section>
+
+<style>
+.sec.pl{padding-block:40px}
+dl{margin:14px 0 0;display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+dl div{padding:12px 0;border-bottom:1px solid var(--line)}dt{font-weight:700;font-size:17px}dd{margin:0}
+.know{background:#0e2e59;color:#fff;padding-block:40px;--line:#2f5a96}
+.know a{color:#70aeff}
+footer{padding-block:24px;font-size:14px;color:var(--soft)}
+</style>
+<style>
+.sp-body{padding-block:26px 44px;display:grid;gap:36px 44px;align-items:start}
+@media(min-width:820px){.sp-body{grid-template-columns:1fr 1fr}}
+.sp-body>div>h3{font-size:22px;margin-bottom:6px}
+.sp-body .lead{color:var(--soft)}
+.days{list-style:none;padding:0;margin:10px 0 0}
+.days li{padding:14px 0;border-bottom:1px solid var(--line)}
+.days h4{font-size:17px}.days p{color:var(--soft)}
+.days a,.sp-note a{display:inline-block;padding:8px 0 0;font-weight:600;color:var(--red)}
+.sp-note{margin-top:14px;font-size:15px;color:var(--soft)}
+.messa{margin-top:10px}
+.messa summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:22px;font-weight:600;cursor:pointer;color:light-dark(#0759c6,#d6e6ff);background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-sh);transition:transform .2s}
+.messa summary:active{transform:scale(.95)}
+.messa summary::-webkit-details-marker{display:none}
+.messa summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.messa[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.ms{margin-top:12px;padding:16px 18px;border-radius:18px;background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.05));border:1px solid var(--g-bd);box-shadow:inset 0 1px 2px rgba(14,46,89,.06)}
+.ms h5{margin:20px 0 4px;font-size:15px;color:var(--red)}.ms h5:first-child{margin-top:0}
+.days .ms p{white-space:pre-line;margin:0 0 8px;color:var(--ink);overflow-wrap:anywhere}
+.days .ms .rf{font-size:14px;color:var(--soft);margin-bottom:6px}
+.days .ms .r{font-weight:700}
+.ms .mt{font-size:18px;margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--g-bd)}.ms .mt:first-child{margin-top:0;padding-top:0;border-top:0}
+.days .ms .nt{font-style:italic;color:var(--soft)}
+.sg{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-top:18px}
+.card{border:1.5px solid var(--line);border-radius:8px;margin-top:10px;background:var(--bg)}
+.card summary{list-style:none;padding:14px 16px;cursor:pointer;display:grid;gap:2px}
+.card summary::-webkit-details-marker{display:none}
+.card .k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--red)}
+.card strong{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.card .tx{padding:0 16px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .del{min-height:44px;margin:0 8px 6px;padding:0 8px;border:0;background:none;color:var(--soft);font-size:14px;text-decoration:underline}
+.sp-box{margin-top:22px;padding:20px 16px 8px;border-radius:8px}
+.sp-box h4{font-size:18px}
+</style>
+<section id="spirito"><div class="top" style="--c:#205396;--on:#fff"><div class="in"><div><h2>Spiritualità</h2><p>La preghiera del gruppo in rito ambrosiano e le schede per fermarsi a pensare.</p></div><svg viewBox="0 0 210 150" aria-hidden="true"><circle cx="150" cy="42" r="30" fill="#70aeff" opacity=".3"/><path d="M150 16l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" fill="#fff"/><path d="M0 150q105-30 210 0z" fill="#0e2e59"/><path d="M74 146V84h28v62z" fill="#fff"/><path d="M95 84h7v62h-7z" fill="#d6e6ff"/><path d="M88 80q-11-14 0-32 11 18 0 32z" fill="#70aeff"/><path d="M88 78q-5-7 0-15 5 8 0 15z" fill="#fff"/><path d="M62 150v-6h52v6z" fill="#70aeff"/></svg></div></div>
+<div class="in sp-body">
+<div><h3>Liturgia delle Ore</h3><p class="lead">In rito ambrosiano, secondo il calendario della Diocesi di Milano. Il link apre i testi completi (Lodi, Ora media, Vespri, Compieta) del giorno in corso.</p>
+<ol class="days">
+<li><h4>Domenica 3 gennaio</h4><p>Domenica dopo l’Ottava del Natale</p><a href="https://www.chiesadimilano.it/liturgia-delle-ore">Apri la liturgia del giorno</a>
+<details class="messa"><summary>Messa del giorno</summary><div class="ms">
+<h5>All’ingresso</h5>
+<p>Venite e vedete il grande mistero di Dio:
+Dio nasce da una vergine per redimere il mondo.
+È il Salvatore, promesso dai profeti,
+l’Agnello predetto da Isaia.</p>
+<h5>All’inizio dell’assemblea liturgica</h5>
+<p>O Dio ricco di misericordia, che ci hai chiamato a condividere il destino di gloria del tuo amato Unigenito, adesso che siamo partecipi della sua condizione di Figlio e della sua natura divina, rinnovaci interiormente e rendici consapevoli della dignità che ci è stata donata.
+Per lui, nostro Signore e nostro Dio, che vive e regna con te, nell’unità dello Spirito Santo, per tutti i secoli dei secoli. Amen</p>
+<h5>Lettura</h5>
+<p class="rf">Sir 24, 1-12 · Lettura del libro del Siracide</p>
+<p>La sapienza fa il proprio elogio, in mezzo al suo popolo proclama la sua gloria. Nell’assemblea dell’Altissimo apre la bocca, dinanzi alle sue schiere proclama la sua gloria: «Io sono uscita dalla bocca dell’Altissimo e come nube ho ricoperto la terra. Io ho posto la mia dimora lassù, il mio trono era su una colonna di nubi. Ho percorso da sola il giro del cielo, ho passeggiato nelle profondità degli abissi. Sulle onde del mare e su tutta la terra, su ogni popolo e nazione ho preso dominio. Fra tutti questi ho cercato un luogo di riposo, qualcuno nel cui territorio potessi risiedere. Allora il creatore dell’universo mi diede un ordine, colui che mi ha creato mi fece piantare la tenda e mi disse: “Fissa la tenda in Giacobbe e prendi eredità in Israele”. Prima dei secoli, fin dal principio, egli mi ha creato, per tutta l’eternità non verrò meno. Nella tenda santa davanti a lui ho officiato e così mi sono stabilita in Sion. Nella città che egli ama mi ha fatto abitare e in Gerusalemme è il mio potere. Ho posto le radici in mezzo a un popolo glorioso, nella porzione del Signore è la mia eredità».</p>
+<h5>Salmo</h5>
+<p class="rf">Sal 147</p>
+<p class="r">Il Verbo si fece carne
+e pose la sua dimora in mezzo a noi.</p>
+<p>Celebra il Signore, Gerusalemme,
+loda il tuo Dio, Sion,
+perché ha rinforzato le sbarre delle tue porte,
+in mezzo a te ha benedetto i tuoi figli. R.</p>
+<p>Egli mette pace nei tuoi confini
+e ti sazia con fiore di frumento.
+Manda sulla terra il suo messaggio:
+la sua parola corre veloce. R.</p>
+<p>Annuncia a Giacobbe la sua parola,
+i suoi decreti e i suoi giudizi a Israele.
+Così non ha fatto con nessun’altra nazione,
+non ha fatto conoscere loro i suoi giudizi. R.</p>
+<h5>Epistola</h5>
+<p class="rf">Rm 8, 3b-9a · Lettera di san Paolo apostolo ai Romani</p>
+<p>Fratelli, Dio, mandando il proprio Figlio in una carne simile a quella del peccato e a motivo del peccato, ha condannato il peccato nella carne, perché la giustizia della Legge fosse compiuta in noi, che camminiamo non secondo la carne ma secondo lo Spirito. Quelli infatti che vivono secondo la carne, tendono verso ciò che è carnale; quelli invece che vivono secondo lo Spirito, tendono verso ciò che è spirituale. Ora, la carne tende alla morte, mentre lo Spirito tende alla vita e alla pace. Ciò a cui tende la carne è contrario a Dio, perché non si sottomette alla legge di Dio, e neanche lo potrebbe. Quelli che si lasciano dominare dalla carne non possono piacere a Dio. Voi però non siete sotto il dominio della carne, ma dello Spirito, dal momento che lo Spirito di Dio abita in voi.</p>
+<h5>Vangelo</h5>
+<p class="rf">Lc 4, 14-22 · Lettura del Vangelo secondo Luca</p>
+<p>In quel tempo. Il Signore Gesù ritornò in Galilea con la potenza dello Spirito e la sua fama si diffuse in tutta la regione. Insegnava nelle loro sinagoghe e gli rendevano lode. Venne a Nàzaret, dove era cresciuto, e secondo il suo solito, di sabato, entrò nella sinagoga e si alzò a leggere. Gli fu dato il rotolo del profeta Isaia; aprì il rotolo e trovò il passo dove era scritto: «Lo Spirito del Signore è sopra di me; per questo mi ha consacrato con l’unzione e mi ha mandato a portare ai poveri il lieto annuncio, a proclamare ai prigionieri la liberazione e ai ciechi la vista; a rimettere in libertà gli oppressi, a proclamare l’anno di grazia del Signore». Riavvolse il rotolo, lo riconsegnò all’inserviente e sedette. Nella sinagoga, gli occhi di tutti erano fissi su di lui. Allora cominciò a dire loro: «Oggi si è compiuta questa Scrittura che voi avete ascoltato». Tutti gli davano testimonianza ed erano meravigliati delle parole di grazia che uscivano dalla sua bocca.</p>
+<h5>Dopo il Vangelo</h5>
+<p>Il popolo che era nelle tenebre vide una grande luce;
+chi abitava il paese dell’ombra mortale fu illuminato
+dallo splendore della vita.</p>
+<h5>A conclusione della liturgia della Parola</h5>
+<p>O Dio benigno e misericordioso, che ci hai dato di rivivere l’annua memoria del natale di Cristo, per l’ossequio sincero di questa celebrazione effondi su di noi il dono di una bontà ancora più grande.
+Per Cristo nostro Signore. Amen</p>
+<h5>Sui doni</h5>
+<p>Guarda con benevolenza, o Dio, l’offerta dei tuoi servi devoti; a te sia dono gradito e alla nostra debolezza sia sostegno perenne.
+Per Cristo nostro Signore. Amen</p>
+<h5>Prefazio</h5>
+<p>È veramente cosa buona e giusta esaltarti, o Padre di infinita misericordia, rinnovando l’offerta del sacrificio di lode e della sua vittima santa. È stata preannunciata in Abele, l’innocente ucciso, è stata vaticinata nell’offerta di Melchìsedek e nell’immolazione della pasqua mosaica, ma ogni immagine delle profezie antiche oggi si avvera nell’Agnello di Dio, nel Pontefice eterno, nel Cristo che è nato per noi. Ammiràti per questo disegno di grazia, con tutti i cori degli angeli e dei santi cantiamo esultando l’inno della tua gloria: Santo…</p>
+<h5>Allo spezzare del pane</h5>
+<p>Lo Spirito del Signore è su di me,
+mi ha consacrato con l’unzione
+e inviato ad annunciare ai poveri la buona novella
+ai prigionieri la liberazione.</p>
+<h5>Alla Comunione</h5>
+<p>Il Cristo nostro Dio,
+in cui abita ogni pienezza di divinità,
+è nato nella nostra debole carne
+e ha dato inizio all’umanità rinnovata.</p>
+<h5>Dopo la Comunione</h5>
+<p>La gloria unica e grande della tua nascita, o Signore, che ha risollevato ogni nostra decadenza, continui in noi la sua opera rinnovatrice per la grazia di questo sacramento donatoci da te, che vivi e regni nei secoli dei secoli. Amen</p>
+</div></details></li>
+<li><h4>Lunedì 4 gennaio</h4><p>Lunedì del Tempo di Natale</p><a href="https://www.chiesadimilano.it/liturgia-delle-ore">Apri la liturgia del giorno</a>
+<details class="messa"><summary>Messa del giorno</summary><div class="ms">
+<h5>All’ingresso</h5>
+<p>Oggi una vergine per virtù divina
+ha dato alla luce il Re dell’universo e,
+sola tra le madri, risplende di purissima gloria eterna.
+Ha generato l’Agnello di Dio,
+Gesù salvatore del mondo.</p>
+<h5>All’inizio dell’assemblea liturgica</h5>
+<p>O Dio, che nella nascita di Cristo hai risanato il genere umano ferito dalla sua origine, fa’ che rompiamo ogni legame con l’autore della nostra perdizione per essere sempre in comunione di vita con il Figlio tuo che ci ha redento.
+Per lui, nostro Signore e nostro Dio, che vive e regna con te, nell’unità dello Spirito Santo, per tutti i secoli dei secoli. Amen</p>
+<h5>Lettura</h5>
+<p class="rf">Dn 7, 9-14 · Lettura del profeta Daniele</p>
+<p>In quei giorni. Daniele disse: «Io continuavo a guardare, quand’ecco furono collocati troni e un vegliardo si assise. La sua veste era candida come la neve e i capelli del suo capo erano candidi come la lana; il suo trono era come vampe di fuoco con le ruote come fuoco ardente. Un fiume di fuoco scorreva e usciva dinanzi a lui, mille migliaia lo servivano e diecimila miriadi lo assistevano. La corte sedette e i libri furono aperti. Continuai a guardare a causa delle parole arroganti che quel corno proferiva, e vidi che la bestia fu uccisa e il suo corpo distrutto e gettato a bruciare nel fuoco. Alle altre bestie fu tolto il potere e la durata della loro vita fu fissata fino a un termine stabilito. Guardando ancora nelle visioni notturne, ecco venire con le nubi del cielo uno simile a un figlio d’uomo; giunse fino al vegliardo e fu presentato a lui. Gli furono dati potere, gloria e regno; tutti i popoli, nazioni e lingue lo servivano: il suo potere è un potere eterno, che non finirà mai, e il suo regno non sarà mai distrutto».</p>
+<h5>Salmo</h5>
+<p class="rf">Sal 97 (98)</p>
+<p class="r">Gloria nei cieli e gioia sulla terra.</p>
+<p>Cantate al Signore un canto nuovo,
+perché ha compiuto meraviglie.
+Gli ha dato vittoria la sua destra
+e il suo braccio santo. R.</p>
+<p>Risuoni il mare e quanto racchiude,
+il mondo e i suoi abitanti.
+I fiumi battano le mani,
+esultino insieme le montagne. R.</p>
+<p>Esultino davanti al Signore
+che viene a giudicare la terra:
+giudicherà il mondo con giustizia
+e i popoli con rettitudine. R.</p>
+<h5>Epistola</h5>
+<p class="rf">2Ts 1, 1-12 · Seconda lettera di san Paolo apostolo ai Tessalonicesi</p>
+<p>Paolo e Silvano e Timòteo alla Chiesa dei Tessalonicesi che è in Dio Padre nostro e nel Signore Gesù Cristo: a voi, grazia e pace da Dio Padre e dal Signore Gesù Cristo. Dobbiamo sempre rendere grazie a Dio per voi, fratelli, come è giusto, perché la vostra fede fa grandi progressi e l’amore di ciascuno di voi verso gli altri va crescendo. Così noi possiamo gloriarci di voi nelle Chiese di Dio, per la vostra perseveranza e la vostra fede in tutte le vostre persecuzioni e tribolazioni che sopportate. È questo un segno del giusto giudizio di Dio, perché siate fatti degni del regno di Dio, per il quale appunto soffrite. È proprio della giustizia di Dio ricambiare con afflizioni coloro che vi affliggono e a voi, che siete afflitti, dare sollievo insieme a noi, quando si manifesterà il Signore Gesù dal cielo, insieme agli angeli della sua potenza, con fuoco ardente, per punire quelli che non riconoscono Dio e quelli che non obbediscono al vangelo del Signore nostro Gesù. Essi saranno castigati con una rovina eterna, lontano dal volto del Signore e dalla sua gloriosa potenza. In quel giorno, egli verrà per essere glorificato nei suoi santi ed essere riconosciuto mirabile da tutti quelli che avranno creduto, perché è stata accolta la nostra testimonianza in mezzo a voi. Per questo preghiamo continuamente per voi, perché il nostro Dio vi renda degni della sua chiamata e, con la sua potenza, porti a compimento ogni proposito di bene e l’opera della vostra fede, perché sia glorificato il nome del Signore nostro Gesù in voi, e voi in lui, secondo la grazia del nostro Dio e del Signore Gesù Cristo.</p>
+<h5>Vangelo</h5>
+<p class="rf">Lc 3, 23-38 · Lettura del Vangelo secondo Luca</p>
+<p>Il Signore Gesù, quando cominciò il suo ministero, aveva circa trent’anni ed era figlio, come si riteneva, di Giuseppe, figlio di Eli, figlio di Mattat, figlio di Levi, figlio di Melchi, figlio di Innai, figlio di Giuseppe, figlio di Mattatia, figlio di Amos, figlio di Naum, figlio di Esli, figlio di Naggai, figlio di Maat, figlio di Mattatia, figlio di Semein, figlio di Iosec, figlio di Ioda, figlio di Ioanàn, figlio di Resa, figlio di Zorobabele, figlio di Salatièl, figlio di Neri, figlio di Melchi, figlio di Addi, figlio di Cosam, figlio di Elmadàm, figlio di Er, figlio di Gesù, figlio di Elièzer, figlio di Iorim, figlio di Mattat, figlio di Levi, figlio di Simeone, figlio di Giuda, figlio di Giuseppe, figlio di Ionam, figlio di Eliachìm, figlio di Melea, figlio di Menna, figlio di Mattatà, figlio di Natam, figlio di Davide, figlio di Iesse, figlio di Obed, figlio di Booz, figlio di Sala, figlio di Naassòn, figlio di Aminadàb, figlio di Admin, figlio di Arni, figlio di Esrom, figlio di Fares, figlio di Giuda, figlio di Giacobbe, figlio di Isacco, figlio di Abramo, figlio di Tare, figlio di Nacor, figlio di Seruc, figlio di Ragàu, figlio di Falek, figlio di Eber, figlio di Sala, figlio di Cainam, figlio di Arfacsàd, figlio di Sem, figlio di Noè, figlio di Lamec, figlio di Matusalemme, figlio di Enoc, figlio di Iaret, figlio di Maleleèl, figlio di Cainam, figlio di Enos, figlio di Set, figlio di Adamo, figlio di Dio.</p>
+<h5>Dopo il Vangelo</h5>
+<p>Gioite, fedeli!
+È venuto nel mondo il Salvatore.
+Oggi un figlio mirabile è nato,
+e rifulge l’onore della Vergine Madre.</p>
+<h5>A conclusione della liturgia della Parola</h5>
+<p>Guarda, o Dio, il popolo che ti supplica e accompagnalo con la tua grazia perché in ogni momento della vita si rallegri della tua provvidenza e confidi soltanto nel tuo amore paterno.
+Per Cristo nostro Signore. Amen</p>
+<h5>Sui doni</h5>
+<p>Accogli, o Dio, le nostre offerte in questo incontro mirabile della nostra povertà e della tua grandezza: noi ti presentiamo le cose che da te ci provengono, tu donaci in cambio te stesso.
+Per Cristo nostro Signore. Amen</p>
+<h5>Prefazio</h5>
+<p>È veramente cosa buona e giusta, nostro dovere e fonte di salvezza, rendere grazie sempre, qui e in ogni luogo, a te, Signore, Padre santo, Dio onnipotente ed eterno, quando i nostri cuori sono ancora pervasi dalla gioia del natale di Cristo e questa letizia prolungata nei riti ci fa desiderare la festa nel cielo. Se anche è trascorso il giorno della più solenne celebrazione, rimane in noi la grazia che ci hai donato. Ricolmi di gaudio per questa certezza, uniti agli angeli e ai santi, tutti insieme inneggiamo alla tua gloria: Santo…</p>
+<h5>Allo spezzare del pane</h5>
+<p>Esultiamo nel Signore,
+rallegriamoci con intima gioia
+perché è apparso nel mondo
+il giorno della salvezza eterna.</p>
+<h5>Alla Comunione</h5>
+<p>È venuto il Figlio di Dio e ci ha dato la sapienza.
+Questi è veramente Dio ed è la vita eterna,
+che era vicino al Padre e apparve a noi.</p>
+<h5>Dopo la Comunione</h5>
+<p>Mai non accada, o Padre, che, fatti partecipi della natura divina e saziàti alla mensa dell’Agnello, ricadiamo nella miseria antica con una vita difforme.
+Per Cristo nostro Signore. Amen</p>
+</div></details></li>
+<li><h4>Martedì 5 gennaio</h4><p>Martedì del Tempo di Natale</p><a href="https://www.chiesadimilano.it/liturgia-delle-ore">Apri la liturgia del giorno</a>
+<details class="messa"><summary>Messa del giorno</summary><div class="ms">
+<h4 class="mt">Messa del giorno</h4>
+<h5>All’ingresso</h5>
+<p>Rendiamo grazie al Signore:
+l’uomo è caduto e Dio si è chinato;
+l’uomo è caduto nella rovina
+e Dio si è chinato nella misericordia;
+l’uomo è caduto per la sua superbia
+e Dio è venuto tra noi con la sua grazia.</p>
+<h5>All’inizio dell’assemblea liturgica</h5>
+<p>O Dio onnipotente, nella natura umana del tuo Figlio hai voluto darci la fonte e il compimento di ogni nostro rapporto con te; mantienici sempre nella sua eredità perché ogni nostra possibilità di salvezza risiede in lui, nostro Signore e nostro Dio, che vive e regna con te, nell’unità dello Spirito Santo, per tutti i secoli dei secoli. Amen</p>
+<h5>Epistola</h5>
+<p class="rf">Tt 3, 3-7 · Lettera di san Paolo apostolo a Tito</p>
+<p>Carissimo, noi un tempo eravamo insensati, disobbedienti, corrotti, schiavi di ogni sorta di passioni e di piaceri, vivendo nella malvagità e nell’invidia, odiosi e odiandoci a vicenda. Ma quando apparvero la bontà di Dio, salvatore nostro, e il suo amore per gli uomini, egli ci ha salvati, non per opere giuste da noi compiute, ma per la sua misericordia, con un’acqua che rigenera e rinnova nello Spirito Santo, che Dio ha effuso su di noi in abbondanza per mezzo di Gesù Cristo, salvatore nostro, affinché, giustificati per la sua grazia, diventassimo, nella speranza, eredi della vita eterna.</p>
+<h5>Salmo</h5>
+<p class="rf">Sal 71 (72)</p>
+<p class="r">Ti adoreranno, Signore, tutti i popoli della terra.</p>
+<p>O Dio, affida al re il tuo diritto,
+al figlio di re la tua giustizia;
+egli giudichi il tuo popolo secondo giustizia
+e i tuoi poveri secondo il diritto. R.</p>
+<p>Nei suoi giorni fiorisca il giusto
+e abbondi la pace,
+finché non si spenga la luna.
+E dòmini da mare a mare,
+dal fiume sino ai confini della terra. R.</p>
+<p>I re di Tarsis e delle isole portino tributi,
+i re di Saba e di Seba offrano doni.
+Tutti i re si prostrino a lui,
+lo servano tutte le genti. R.</p>
+<h5>Vangelo</h5>
+<p class="rf">Gv 1, 29a. 30-34 · Lettura del Vangelo secondo Giovanni</p>
+<p>In quel tempo. Giovanni, vedendo il Signore Gesù venire verso di lui, disse: «Ecco colui del quale ho detto: “Dopo di me viene un uomo che è avanti a me, perché era prima di me”. Io non lo conoscevo, ma sono venuto a battezzare nell’acqua, perché egli fosse manifestato a Israele». Giovanni testimoniò dicendo: «Ho contemplato lo Spirito discendere come una colomba dal cielo e rimanere su di lui. Io non lo conoscevo, ma proprio colui che mi ha inviato a battezzare nell’acqua mi disse: “Colui sul quale vedrai discendere e rimanere lo Spirito, è lui che battezza nello Spirito Santo”. E io ho visto e ho testimoniato che questi è il Figlio di Dio».</p>
+<h5>Dopo il Vangelo</h5>
+<p>A Gesù la parola del Padre disse:
+«Tu sei mio Figlio in eterno:
+io ti ho generato».</p>
+<h5>A conclusione della liturgia della Parola</h5>
+<p>O Dio, che ci hai fatto dono del tuo Figlio, volgi l’attenzione della tua pietà alla preghiera di chi ti supplica; suscita in noi desideri conformi al tuo volere e saremo sempre da te esauditi.
+Per Cristo nostro Signore. Amen</p>
+<h5>Sui doni</h5>
+<p>Nella gioia della nascita del tuo Figlio, ti presentiamo, o Dio, i nostri doni e la nostra offerta di lode; tu rendici puri con la partecipazione ai divini misteri e ascoltaci con benevolenza.
+Per Cristo nostro Signore. Amen</p>
+<h5>Prefazio</h5>
+<p>È veramente cosa buona e giusta, nostro dovere e fonte di salvezza, rendere grazie sempre, qui e in ogni luogo, a te, Padre santo, Dio onnipotente ed eterno, per Cristo Signore nostro. Nel mistero adorabile del Natale egli, Dio invisibile, visibilmente apparve nella nostra carne e, generato fuori del tempo, cominciò un’esistenza nel tempo per assumere in sé tutto il creato e sollevarlo dalla sua caduta; così rinnovò l’universo nel tuo disegno d’amore e ricondusse l’uomo smarrito al regno dei cieli. Per questo dono di salvezza, o Padre, uniti agli angeli e ai santi, inneggiamo alla tua gloria: Santo…</p>
+<h5>Allo spezzare del pane</h5>
+<p>Il Re dei cieli si è degnato di nascere da una vergine
+per richiamare al cielo l’uomo che si era perduto.
+La Parola di Dio si fece carne
+e venne ad abitare in mezzo a noi.</p>
+<h5>Alla Comunione</h5>
+<p>Ai figli di Israele Dio mandò la sua parola
+e annunciò la pace per mezzo di Cristo.
+Misericordia e fedeltà si sono incontrate,
+giustizia e pace si sono unite in lui.</p>
+<h5>Dopo la Comunione</h5>
+<p>O Dio di misericordia, la celebrazione della natività del Figlio tuo, che rinnoviamo con gioia, ci sia medicina prodigiosa di eterna salvezza.
+Per Cristo nostro Signore. Amen</p>
+
+<h4 class="mt">Liturgia vigiliare vespertina dell’Epifania del Signore</h4>
+<h5>Responsorio</h5>
+<p class="rf">Cf. Mt 2, 1-3</p>
+<p>L. Turbato, Erode interrogava i Magi:
+«Quale segno vedeste del neonato Re?».
+«Abbiamo visto una nascente stella,
+ad adorarlo siamo venuti». Alleluia.</p>
+<p>L. Dall’Oriente giunsero i Magi
+e domandavano a Gerusalemme:
+«Dov’è il Re dei Giudei?
+«Abbiamo visto una nascente stella,
+ad adorarlo siamo venuti». Alleluia.</p>
+<h5>I lettura</h5>
+<p class="rf">Nm 24, 15-25a · Lettura del libro dei Numeri</p>
+<p>In quei giorni. Balaam pronunciò il suo poema e disse: «Oracolo di Balaam, figlio di Beor, oracolo dell’uomo dall’occhio penetrante, oracolo di chi ode le parole di Dio e conosce la scienza dell’Altissimo, di chi vede la visione dell’Onnipotente, cade e gli è tolto il velo dagli occhi. Io lo vedo, ma non ora, io lo contemplo, ma non da vicino: una stella spunta da Giacobbe e uno scettro sorge da Israele, spacca le tempie di Moab e il cranio di tutti i figli di Set; Edom diverrà sua conquista e diverrà sua conquista Seir, suo nemico, mentre Israele compirà prodezze. Uno di Giacobbe dominerà e farà perire gli scampati dalla città». Poi vide Amalèk, pronunciò il suo poema e disse: «Amalèk è la prima delle nazioni, ma il suo avvenire sarà la rovina». Poi vide i Keniti, pronunciò il suo poema e disse: «Sicura è la tua dimora, o Caino, e il tuo nido è aggrappato alla roccia. Ma sarà dato all’incendio, finché Assur non ti deporterà in prigionia». Pronunciò ancora il suo poema e disse: «Ahimè! Chi vivrà, dopo che Dio avrà compiuto queste cose? Verranno navi dalla parte dei Chittìm e piegheranno Assur e piegheranno Eber, ma anch’egli andrà in perdizione». Poi Balaam si alzò e tornò nella sua terra.</p>
+<h5>Salmello</h5>
+<p class="rf">Cf. Sal 47 (48), 9</p>
+<p>L. Il Signore del cielo così viene onorato!
+È posto nella stalla colui che regge il mondo.
+Sta nella mangiatoia chi dalle nubi regna.</p>
+<p>L. Come avevamo udito, così abbiamo visto
+nella città di Dio.
+Sta nella mangiatoia chi dalle nubi regna.</p>
+<h5>Orazione</h5>
+<p>Dio, che benevolmente illumini tutte le genti, dona al tuo popolo di godere pace sicura e infondi nei nostri cuori la fulgida luce che è brillata alle menti dei Magi.
+Per Cristo nostro Signore. Amen</p>
+<h5>II lettura</h5>
+<p class="rf">Is 49, 8-13 · Lettura del profeta Isaia</p>
+<p>In quei giorni. Così dice il Signore: «Al tempo della benevolenza ti ho risposto, nel giorno della salvezza ti ho aiutato. Ti ho formato e ti ho stabilito come alleanza del popolo, per far risorgere la terra, per farti rioccupare l’eredità devastata, per dire ai prigionieri: “Uscite”, e a quelli che sono nelle tenebre: “Venite fuori”. Essi pascoleranno lungo tutte le strade, e su ogni altura troveranno pascoli. Non avrànno né fame né sete e non li colpirà né l’arsura né il sole, perché colui che ha misericordia di loro li guiderà, li condurrà alle sorgenti d’acqua. Io trasformerò i miei monti in strade e le mie vie saranno elevate. Ecco, questi vengono da lontano, ed ecco, quelli vengono da settentrione e da occidente e altri dalla regione di Sinìm». Giubilate, o cieli, rallégrati, o terra, gridate di gioia, o monti, perché il Signore consola il suo popolo e ha misericordia dei suoi poveri.</p>
+<h5>Salmello</h5>
+<p class="rf">Cf. Is 60, 6. 4</p>
+<p>L. Tutti verrànno da Saba,
+portando oro e incenso
+e proclamando la gloria del Signore.</p>
+<p>L. Tutti costoro si sono radunati,
+vengono a te da lontano
+portando oro e incenso
+e proclamando la gloria del Signore.</p>
+<h5>Orazione</h5>
+<p>Nell’odierna celebrazione che attesta e proclama la ricchezza ineffabile dei tuoi doni, guarda, Vita e Luce dei credenti, la nostra interiore devozione e concedi ai nostri giorni la tua pace.
+Per Cristo nostro Signore. Amen</p>
+<h5>III lettura</h5>
+<p class="rf">2Re 2, 1-12b · Lettura del secondo libro dei Re</p>
+<p>In quei giorni. Quando il Signore stava per far salire al cielo in un turbine Elia, questi partì da Gàlgala con Eliseo. Elia disse a Eliseo: «Rimani qui, perché il Signore mi manda fino a Betel». Eliseo rispose: «Per la vita del Signore e per la tua stessa vita, non ti lascerò». Scesero a Betel. I figli dei profeti che erano a Betel andarono incontro a Eliseo e gli dissero: «Non sai tu che oggi il Signore porterà via il tuo signore al di sopra della tua testa?». Ed egli rispose: «Lo so anch’io; tacete!». Elia gli disse: «Eliseo, rimani qui, perché il Signore mi manda a Gerico». Egli rispose: «Per la vita del Signore e per la tua stessa vita, non ti lascerò»; e andarono a Gerico. I figli dei profeti che erano a Gerico si avvicinarono a Eliseo e gli dissero: «Non sai tu che oggi il Signore porterà via il tuo signore al di sopra della tua testa?». Rispose: «Lo so anch’io; tacete!». Elia gli disse: «Rimani qui, perché il Signore mi manda al Giordano». Egli rispose: «Per la vita del Signore e per la tua stessa vita, non ti lascerò». E procedettero insieme. Cinquanta uomini, tra i figli dei profeti, li seguirono e si fermarono di fronte, a distanza; loro due si fermarono al Giordano. Elia prese il suo mantello, l’arrotolò e percosse le acque, che si divisero di qua e di là; loro due passarono sull’asciutto. Appena furono passati, Elia disse a Eliseo: «Domanda che cosa io debba fare per te, prima che sia portato via da te». Eliseo rispose: «Due terzi del tuo spirito siano in me». Egli soggiunse: «Tu pretendi una cosa difficile! Sia per te così, se mi vedrai quando sarò portato via da te; altrimenti non avverrà». Mentre continuavano a camminare conversando, ecco un carro di fuoco e cavalli di fuoco si interposero fra loro due. Elia salì nel turbine verso il cielo. Eliseo guardava e gridava: «Padre mio, padre mio, carro d’Israele e suoi destrieri!». E non lo vide più.</p>
+<h5>Salmello</h5>
+<p class="rf">Cf. Gv 1, 14. 16</p>
+<p>L. Vedemmo la sua gloria, gloria dell’Unigenito,
+poiché il Verbo si fece carne
+e venne ad abitare in mezzo a noi.</p>
+<p>L. Dalla sua pienezza noi tutti abbiamo ricevuto,
+poiché il Verbo si fece carne
+e venne ad abitare in mezzo a noi.</p>
+<h5>Orazione</h5>
+<p>O Dio vivo e vero, che hai svelato l’incarnazione del tuo Verbo con l’apparizione di una stella e hai condotto i Magi ad adorarlo e a portargli generosi doni, fa’ che la stella della giustizia non tramonti nel cielo delle nostre anime, e il tesoro da offrirti consista nella testimonianza della vita.
+Per Cristo nostro Signore. Amen</p>
+<h5>IV lettura</h5>
+<p class="rf">2Re 6, 1-7 · Lettura del secondo libro dei Re</p>
+<p>In quei giorni. I figli dei profeti dissero a Eliseo: «Ecco, l’ambiente in cui abitiamo presso di te è troppo stretto per noi. Andiamo fino al Giordano, prendiamo lì una trave ciascuno e costruiamoci lì un locale dove abitare». Egli rispose: «Andate!». Uno disse: «Dégnati di venire anche tu con i tuoi servi». Egli rispose: «Verrò». E andò con loro. Giunti al Giordano, cominciarono a tagliare gli alberi. Ora, mentre uno abbatteva un tronco, il ferro della scure gli cadde nell’acqua. Egli gridò: «Oh, mio signore! Era stato preso in prestito!». L’uomo di Dio domandò: «Dov’è caduto?». Gli mostrò il posto. Eliseo allora tagliò un legno e lo gettò in quel punto e il ferro venne a galla. Disse: «Tiràtelo su!». Quello stese la mano e lo prese.</p>
+<h5>Salmello</h5>
+<p class="rf">Cf. Sal 71 (72), 18-19. 1</p>
+<p>L. Benedetto il Signore, Dio di Israele:
+egli solo compie prodigi.
+E benedetto il suo nome glorioso per sempre.</p>
+<p>L. Dio, da’ al re il tuo giudizio,
+al figlio del re la tua giustizia.
+E benedetto il suo nome glorioso per sempre.</p>
+<h5>Orazione</h5>
+<p>Dio, luce del mondo e amico degli uomini, non hai abbandonato il genere umano alla rovina della sua colpa, ma hai mandato a salvarci il tuo stesso Figlio; aiutaci a conservare con vigile cuore l’innocenza ridonataci nel battesimo e fa’ che manifestiamo in una condotta irreprensibile lo splendore della vita rinnovata.
+Per Gesù Cristo, tuo Figlio, nostro Signore e nostro Dio, che vive e regna con te, nell’unità dello Spirito Santo, per tutti i secoli dei secoli. Amen</p>
+
+<h4 class="mt">Messa della vigilia dell’Epifania del Signore</h4>
+<h5>All’ingresso</h5>
+<p>Quando il Signore venne,
+dissipò le tenebre e illuminò la notte;
+dove non c’era la luce,
+sfolgorò il suo splendore,
+e rifulse la stella del mattino.</p>
+<h5>All’inizio dell’assemblea liturgica</h5>
+<p>O Dio vivo e vero, che hai svelato l’incarnazione del tuo Verbo con l’apparizione di una stella e hai condotto i Magi ad adorarlo e a portargli generosi doni, fa’ che la stella della giustizia non tramonti nel cielo delle nostre anime, e il tesoro da offrirti consista nella testimonianza della vita.
+Per Gesù Cristo, tuo Figlio, nostro Signore e nostro Dio, che vive e regna con te, nell’unità dello Spirito Santo, per tutti i secoli dei secoli. Amen</p>
+<h5>Lettura</h5>
+<p class="nt">A scelta una delle quattro della celebrazione vigiliare.</p>
+<h5>Salmello</h5>
+<p class="nt">Quello seguente la Lettura scelta, oppure il Salmo della Messa nel giorno.</p>
+<h5>Epistola</h5>
+<p class="rf">Tt 3, 3-7 · Lettera di san Paolo apostolo a Tito</p>
+<p>Carissimo, noi un tempo eravamo insensati, disobbedienti, corrotti, schiavi di ogni sorta di passioni e di piaceri, vivendo nella malvagità e nell’invidia, odiosi e odiandoci a vicenda. Ma quando apparvero la bontà di Dio, salvatore nostro, e il suo amore per gli uomini, egli ci ha salvati, non per opere giuste da noi compiute, ma per la sua misericordia, con un’acqua che rigenera e rinnova nello Spirito Santo, che Dio ha effuso su di noi in abbondanza per mezzo di Gesù Cristo, salvatore nostro, affinché, giustificati per la sua grazia, diventassimo, nella speranza, eredi della vita eterna.</p>
+<h5>Vangelo</h5>
+<p class="rf">Gv 1, 29a. 30-34 · Lettura del Vangelo secondo Giovanni</p>
+<p>In quel tempo. Giovanni, vedendo il Signore Gesù venire verso di lui, disse: «Ecco colui del quale ho detto: “Dopo di me viene un uomo che è avanti a me, perché era prima di me”. Io non lo conoscevo, ma sono venuto a battezzare nell’acqua, perché egli fosse manifestato a Israele». Giovanni testimoniò dicendo: «Ho contemplato lo Spirito discendere come una colomba dal cielo e rimanere su di lui. Io non lo conoscevo, ma proprio colui che mi ha inviato a battezzare nell’acqua mi disse: “Colui sul quale vedrai discendere e rimanere lo Spirito, è lui che battezza nello Spirito Santo”. E io ho visto e ho testimoniato che questi è il Figlio di Dio».</p>
+<h5>Dopo il Vangelo</h5>
+<p>Nato Gesù a Betlemme di Giudea,
+alcuni Magi vennero da Oriente a Gerusalemme
+e domandavano:
+«Dov’è il re dei Giudei che è nato?
+Abbiamo visto la sua stella
+e siamo venuti per adorarlo».</p>
+<h5>A conclusione della liturgia della Parola</h5>
+<p>Ascolta, o Dio, la nostra voce implorante e fa’ risplendere la luce della tua verità sul popolo che ti sei scelto radunandolo da tutte le genti.
+Per Cristo nostro Signore. Amen</p>
+<h5>Sui doni</h5>
+<p>Concedi benignamente, o Dio, alla tua Chiesa, di offrirti, invece di oro, incenso e mirra, il sacrificio di Cristo, significato in questi antichi doni.
+Per Cristo nostro Signore. Amen</p>
+<h5>Prefazio</h5>
+<p>È veramente cosa buona e giusta renderti grazie, Padre santo, Dio onnipotente ed eterno.
+Oggi in Cristo, luce del mondo, tu hai rivelato ai popoli l’ineffabile mistero della salvezza e in lui, apparso nella nostra carne mortale, ci hai rinnovato nella manifestazione della sua gloria divina.
+Per questo tuo dono ci uniamo agli angeli e ai santi per cantare gioiosi l’inno della tua lode: Santo…</p>
+<h5>Allo spezzare del pane</h5>
+<p>Da te sgorga la fonte della vita;
+nella tua luce, Signore,
+vediamo la luce.</p>
+<h5>Alla Comunione</h5>
+<p>Ecco: viene il Signore
+e dà inizio al mondo nuovo,
+come un tempo aprì una via nel deserto
+e dissetò il suo popolo.
+Dove non c’erano acque
+scaturirono dalla pietra fiumi di vita.</p>
+<h5>Dopo la Comunione</h5>
+<p>Dio misericordioso, possa lo sguardo del nostro cuore, purificato da questa celebrazione, penetrare più a fondo nei misteri che ci sono stati rivelati dalla luce di Cristo Signore.
+Per lui che vive e regna nei secoli dei secoli. Amen</p>
+</div></details></li>
+</ol>
+<p class="sp-note">Testi della Liturgia delle Ore ambrosiana, versione CEI, pubblicati dalla Diocesi di Milano. Le letture della Messa sono nella pagina <a href="https://www.chiesadimilano.it/letture-rito-ambrosiano">Letture rito ambrosiano</a>.</p></div>
+<div><h3>Schede di approfondimento e riflessione</h3><p class="lead">Testi da leggere insieme o da soli: toccane una per aprirla.</p>
+<div id="schede"></div>
+<div class="add sp-box"><h4>Aggiungi una scheda</h4>
+<form id="sf" autocomplete="off">
+<label for="s-day">Giorno<select id="s-day"><option value="tutti">Tutto il viaggio</option><option value="g3">Domenica 3</option><option value="g4">Lunedì 4</option><option value="g5">Martedì 5</option></select></label>
+<label for="s-kind">Tipo<select id="s-kind"><option value="rifl">Riflessione</option><option value="appro">Approfondimento</option></select></label>
+<label for="s-title" class="w">Titolo<input id="s-title" required maxlength="120"></label>
+<label for="s-text" class="w">Testo<textarea id="s-text" rows="7" maxlength="6000"></textarea></label>
+<button id="s-go" disabled>Aggiungi scheda</button><p id="s-msg" class="w" role="status"></p>
+</form></div></div>
+</div></section>
+<style>
+.spt{padding-block:26px 44px}
+.sp-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.sp-it{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.sp-it img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff}
+.sp-it>div{padding:12px 14px 6px}.sp-it h4{font-size:17px;line-height:1.3;overflow-wrap:anywhere}.sp-it p{color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.sp-it a{display:inline-block;padding:8px 0;font-weight:600;color:var(--red)}
+.sp-it .del{min-height:44px;margin-left:12px;padding:0 8px;border:0;background:none;color:var(--soft);font-size:14px;text-decoration:underline}
+.add input[type=file]{padding:6px 8px;color:var(--soft)}
+.add input[type=file]::file-selector-button{min-height:36px;margin-right:12px;padding:0 16px;border-radius:18px;font:inherit;font-weight:600;cursor:pointer;color:light-dark(#0759c6,#d6e6ff);
+ background:linear-gradient(to bottom,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16)),light-dark(rgba(112,174,255,.14),rgba(112,174,255,.08)));
+ border:1px solid light-dark(rgba(112,174,255,.35),rgba(255,255,255,.18));
+ box-shadow:inset 0 1px 1px light-dark(#fff,rgba(255,255,255,.3)),inset 0 -1px 2px rgba(14,46,89,.08),0 3px 10px rgba(14,46,89,.12)}
+</style>
+<section id="spartiti"><div class="top" style="--c:#0e2e59;--on:#fff"><div class="in"><div><h2>Spartiti</h2><p>I canti del viaggio, da aprire sul telefono durante le celebrazioni.</p></div><svg viewBox="0 0 210 150" aria-hidden="true"><g stroke="#70aeff" stroke-width="2" opacity=".6"><path d="M10 40h190M10 52h190M10 64h190M10 76h190M10 88h190"/></g><g fill="#fff"><ellipse cx="70" cy="88" rx="11" ry="8" transform="rotate(-20 70 88)"/><ellipse cx="130" cy="76" rx="11" ry="8" transform="rotate(-20 130 76)"/><path d="M78 86V30h5v56zM138 74V18h5v56zM78 30l65-12v10l-65 12z"/></g><path d="M0 150q105-30 210 0z" fill="#205396"/></svg></div></div>
+<div class="in spt"><div id="spartiti-list" class="sp-list"></div>
+<div class="add sp-box"><h4>Carica uno spartito</h4>
+<form id="pf" autocomplete="off">
+<label for="p-title" class="w">Titolo<input id="p-title" required maxlength="120"></label>
+<label for="p-file" class="w">File, PDF o foto<input id="p-file" type="file" accept="application/pdf,image/*" required></label>
+<label for="p-note" class="w">Note<input id="p-note" maxlength="200" placeholder="Per esempio: canto d’ingresso, domenica 3"></label>
+<button id="p-go" disabled>Carica spartito</button><p id="p-msg" class="w" role="status"></p>
+</form></div></div></section>
+<section class="sec pl in" id="tavola"><h2>Cosa ordinare in una winstub</h2>
+<dl>
+<div><dt>Flammekueche (tarte flambée)</dt><dd>Sfoglia sottilissima con panna acida, cipolla e pancetta. Nata per provare il calore del forno del pane.</dd></div>
+<div><dt>Choucroute garnie</dt><dd>Crauti cotti nel vino con salsicce, pancetta e stinco. Una porzione basta spesso per due.</dd></div>
+<div><dt>Baeckeoffe</dt><dd>Tre carni marinate nel vino bianco e patate, in una pirofila sigillata con la pasta di pane.</dd></div>
+<div><dt>Munster</dt><dd>Formaggio dall’odore forte e dal gusto più dolce di quanto sembri. Si mangia con i semi di cumino dei prati.</dd></div>
+<div><dt>Spaetzle</dt><dd>Gnocchetti all’uovo, contorno classico dei piatti in salsa.</dd></div>
+<div><dt>Kougelhopf</dt><dd>Dolce lievitato ad anello con uvetta e mandorle; ne esiste una versione salata con lardo e noci.</dd></div>
+<div><dt>Riesling e Gewürztraminer</dt><dd>Il primo secco, adatto a crauti e pesce; il secondo aromatico, perfetto con il munster.</dd></div>
+<div><dt>Älplermagronen, a Lucerna</dt><dd>Pasta con patate, formaggio e panna, servita con composta di mele.</dd></div>
+</dl></section>
+<section class="sec know" id="pratico"><div class="in"><h2>Da sapere prima di partire</h2>
+<dl>
+<div><dt>Pranzo: arrivate presto</dt><dd>In Francia molte cucine chiudono tra le 13:30 e le 14:30. Se siete in tanti, chiamate prima.</dd></div>
+<div><dt>Due valute</dt><dd>Franchi svizzeri a Lucerna, euro nelle altre quattro tappe.</dd></div>
+<div><dt>Martedì a Colmar</dt><dd>Il giorno di Colmar è martedì 5: il museo Unterlinden è chiuso. Le case, i canali e la città vecchia si godono comunque a piedi.</dd></div>
+<div><dt>A piedi a Strasburgo</dt><dd>Il centro è un’isola tra i canali: dalla cattedrale alla Petite France sono circa 10 minuti, al Barrage Vauban circa 15. Scarpe comode e acqua.</dd></div>
+<div><dt>Emergenze</dt><dd>Elena Monguzzi, <a href="tel:+393358230840">+39 335 823 0840</a>. Per soccorsi, il 112 funziona sia in Svizzera sia in Francia.</dd></div>
+</dl></div></section>
+<style>
+:root{--g-bg:linear-gradient(to bottom,light-dark(rgba(255,255,255,.8),rgba(255,255,255,.1)),light-dark(rgba(234,243,255,.55),rgba(112,174,255,.05)));--g-bd:light-dark(rgba(112,174,255,.32),rgba(255,255,255,.14));--g-sh:inset 0 1px 1px light-dark(#fff,rgba(255,255,255,.22)),inset 0 -1px 2px rgba(14,46,89,.06),0 8px 24px light-dark(rgba(14,46,89,.1),rgba(0,0,0,.25))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45% 30% at 8% 22%,light-dark(rgba(112,174,255,.32),rgba(112,174,255,.16)),transparent 70%),radial-gradient(40% 30% at 92% 58%,light-dark(rgba(7,89,198,.16),rgba(7,89,198,.24)),transparent 70%),radial-gradient(45% 35% at 30% 98%,light-dark(rgba(112,174,255,.24),rgba(32,83,150,.3)),transparent 70%)}
+.nav{background:light-dark(rgba(32,83,150,.78),rgba(14,46,89,.72));-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 20px rgba(14,46,89,.18)}
+.nav a{border-bottom:0;margin:6px 1px;padding:8px 14px;border-radius:20px;transition:background .25s}
+.nav a.on{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 2px 8px rgba(14,46,89,.2)}
+.hero .when{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 12px rgba(14,46,89,.25)}
+.top{background:linear-gradient(to bottom,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),var(--c)}
+.plan li,.it,.card,.sp-it,.days li,.info dl div,#tavola dl div,#fm,.sp-box{background:var(--g-bg);border:1px solid var(--g-bd);border-radius:20px;box-shadow:var(--g-sh)}
+.plan li{padding:16px 18px}
+.it{padding:14px 16px;margin-bottom:12px}.body h3{margin-bottom:10px}
+.days li{padding:14px 16px;margin-bottom:10px}
+.info dl,#tavola dl,.know dl{gap:12px}
+.info dl div,#tavola dl div,.know dl div{padding:14px 16px}
+.know dl div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:inset 0 1px 1px rgba(255,255,255,.18)}
+.add.sec{background:none}
+#fm{padding:20px 18px}.sp-box{padding:20px 18px 10px}
+.add input,.add select,.add textarea,.info input{border-radius:14px;border:1px solid var(--g-bd);background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.07));box-shadow:inset 0 1px 3px rgba(14,46,89,.1)}
+.days a,.sp-it a,.info dd a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-top:8px;border-radius:22px;text-decoration:none;font-weight:600;color:light-dark(#0759c6,#d6e6ff);background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-sh);transition:transform .2s}
+.sp-it a{margin-bottom:10px}
+.days a:active,.sp-it a:active,.info dd a:active,.card .del:active,.sp-it .del:active{transform:scale(.95)}
+.card .del,.sp-it .del{min-height:36px;margin:0 12px 12px;padding:0 14px;border-radius:18px;text-decoration:none;color:var(--soft);background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-sh);transition:transform .2s}
+</style>
+<style>
+.viewer{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:light-dark(rgba(234,243,255,.85),rgba(10,34,72,.88));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.viewer[hidden]{display:none}
+.v-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--g-bd);background:var(--g-bg);box-shadow:var(--g-sh)}
+.v-bar h3{flex:1;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-bar button{width:44px;height:44px;flex:none;border-radius:50%;font-size:20px;font-weight:700;line-height:1;color:light-dark(#0759c6,#d6e6ff);background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-sh)}
+.v-bar button:active{transform:scale(.92)}
+.v-pages{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.v-pages canvas,.v-pages img{display:block;margin:0 auto 12px;background:#fff;border-radius:6px;box-shadow:0 4px 16px rgba(14,46,89,.2)}
+.v-pages img{max-width:100%}
+.v-st{text-align:center;padding:40px 0;color:var(--soft)}
+</style>
+<div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+<div class="v-bar"><h3 id="v-title">Spartito</h3><button type="button" id="v-out" aria-label="Riduci">−</button><button type="button" id="v-in" aria-label="Ingrandisci">+</button><button type="button" id="v-close" aria-label="Chiudi">✕</button></div>
+<div id="v-pages" class="v-pages"></div></div>
+<nav class="tab" aria-label="Sezioni principali">
+<button type="button" data-t="home" aria-current="true" aria-label="Home" title="Home"><span class="lg" aria-hidden="true"></span></button>
+<button type="button" data-t="pref" aria-current="false" aria-label="Preferiti" title="Preferiti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 14.5 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 14.5 12 20 12 20z"/></svg></button>
+<button type="button" data-t="pranzo" aria-current="false" aria-label="Pranzo" title="Pranzo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1-3.5 4-3.5 8h3.5"/></svg></button>
+<button type="button" data-t="chiesa" aria-current="false" aria-label="Chiesa" title="Chiesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M9.5 4.5h5M5 21V12l7-5 7 5v9zM10 21v-4.5a2 2 0 0 1 4 0V21M3 21h18"/></svg></button>
+<button type="button" data-t="spartiti" aria-current="false" aria-label="Spartiti" title="Spartiti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+</nav>
+<footer class="in">Orari e prezzi raccolti il 29 dicembre 2026 da uffici turistici, musei e Google Maps: ricontrollateli prima di andare. I tempi in pullman sono stime, senza soste né traffico.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const art={
+lucerna:'<path d="M0 118q100-14 210 0v32H0z" fill="#70aeff"/><path d="M0 92l105-14 105 14v10H0z" fill="#0e2e59"/><path d="M0 100h210v14H0z" fill="#d6e6ff"/><path d="M12 114v18M42 114v18M72 114v18M148 114v18M178 114v18" stroke="#0e2e59" stroke-width="5"/><path d="M84 128V58h46v70z" fill="#fff"/><path d="M114 58h16v70h-16z" fill="#d6e6ff"/><path d="M76 60l31-46 31 46z" fill="#0e2e59"/><path d="M96 72h7v12h-7zM112 72h7v12h-7z" fill="#205396"/>',
+munster:'<path d="M0 150Q60 70 120 110T210 80v70z" fill="#0e2e59"/><path d="M62 150V88h76v62z" fill="#fff"/><path d="M50 92l50-42 50 42z" fill="#70aeff"/><path d="M92 150v-30q9-9 18 0v30z" fill="#205396"/><path d="M74 50q26 14 52 0l-6 12H80z" fill="#0e2e59"/><path d="M96 50V34M102 50V34" stroke="#70aeff" stroke-width="3"/><path d="M76 30q14-20 32-12l5-12q3-7 11-4l-4 7q-2 22-10 26-14 10-34-5z" fill="#fff"/><path d="M70 31q10-9 23-6 7 6 1 9-12 5-24-3z" fill="#0e2e59"/><path d="M122 4l24 6-23 0z" fill="#70aeff"/>',
+riquewihr:'<path d="M0 150v-40h210v40z" fill="#205396"/><path d="M66 150V44h78v106z" fill="#fff"/><path d="M122 44h22v106h-22z" fill="#d6e6ff"/><path d="M58 46l12-20h70l12 20z" fill="#0e2e59"/><path d="M92 26V12l13-10 13 10v14z" fill="#0e2e59"/><g stroke="#0759c6" stroke-width="5" fill="none"><path d="M68 48v54M142 48v54M105 48v54M66 74h78M66 102h78M70 72l33-22M140 72l-33-22"/></g><path d="M84 150v-26q21-26 42 0v26z" fill="#0e2e59"/>',
+strasburgo:'<path d="M40 150V62h130v88z" fill="#d6e6ff"/><path d="M106 150V44h50v106z" fill="#eaf3ff"/><path d="M112 46l19-46 19 46z" fill="#eaf3ff"/><path d="M131 0l19 46v104h-19z" fill="#70aeff"/><circle cx="86" cy="92" r="17" fill="#205396"/><circle cx="86" cy="92" r="11" fill="#70aeff"/><path d="M76 150v-22l10-14 10 14v22zM48 150v-14l7-10 7 10v14zM122 150v-22l9-14 9 14v22z" fill="#205396"/><path d="M122 96V66l4-8 4 8v30zM134 96V66l4-8 4 8v30z" fill="#205396"/>',
+colmar:'<path d="M0 126h210v24H0z" fill="#0e2e59"/><path d="M8 126V62l30-34 30 34v64z" fill="#fff"/><path d="M72 126V52l32-36 32 36v74z" fill="#70aeff"/><path d="M140 126V64l30-34 30 34v62z" fill="#d6e6ff"/><g stroke="#205396" stroke-width="5" fill="none"><path d="M8 64h60M8 94h60M38 64v30M72 54h64M72 88h64M104 54v34M140 66h60M140 96h60M170 66v30"/></g><g fill="none" stroke="#0e2e59" stroke-width="8"><path d="M2 68l36-42 36 42M66 58l38-44 38 44M134 70l36-42 36 42"/></g><path d="M74 134h70l-9 12H83z" fill="#70aeff"/>'};
+const L='luogo',C='curiosita',P='pranzo';
+const stops=[
+{id:'lucerna',n:'Lucerna',c:'#0759c6',on:'#fff',s:'Lago, montagne e un ponte di legno dipinto. Si gira tutta a piedi.',i:[
+[L,'Kapellbrücke e Wasserturm','Il ponte coperto del XIV secolo, lungo oltre 200 metri, con la torre ottagonale in mezzo al fiume. Bellissimo anche di sera.','Gratis, sempre aperto','Kapellbrücke Luzern'],
+[L,'Monumento al Leone','Un leone morente lungo dieci metri, scolpito nella roccia in memoria delle guardie svizzere cadute a Parigi nel 1792.','Gratis, tutto l’anno','Löwendenkmal Luzern'],
+[L,'Mura della Musegg','Nove torri medievali sopra la città vecchia; quattro si possono salire, con vista su lago e Alpi.','Gratis. Aperte dal 1º aprile al 1º novembre, 8–19','Museggmauer Luzern'],
+[L,'Spreuerbrücke','L’altro ponte coperto, più tranquillo, con una Danza macabra dipinta nel Seicento sotto il tetto.','Gratis','Spreuerbrücke Luzern'],
+[C,'L’orologio che anticipa','L’orologio della Zytturm, del 1535, ha il privilegio di battere le ore un minuto prima di tutti gli altri della città.'],
+[C,'Il ponte che bruciò','Nell’agosto 1993 un incendio distrusse gran parte del Kapellbrücke e dei suoi dipinti. Cercate le travi annerite accanto a quelle nuove.'],
+[C,'Twain e il leone','Per Mark Twain era il pezzo di pietra più triste e commovente del mondo. Molti vedono nella nicchia il profilo di un maiale: si dice sia la vendetta dello scultore.'],
+[P,'Wirtshaus Taube','Locanda svizzera d’altri tempi vicino al fiume: bratwurst di vitello, stufati, porzioni generose.','Burgerstrasse 3. Mar–dom 11:30–23:30, chiuso lunedì. +41 41 210 07 47','Wirtshaus Taube Luzern'],
+[P,'Rathaus Brauerei','Birrificio sotto i portici sul fiume, con birra della casa, pollo arrosto e salsicce.','Unter der Egg 2. Tutti i giorni dalle 10 (mar e sab dalle 8). +41 41 410 61 11','Rathaus Brauerei Luzern'],
+[P,'Restaurant Fritschi','Facciata dipinta nella città vecchia; Älplermagronen, rösti e fonduta.','Sternenplatz 5. Tutti i giorni 10–24. +41 41 410 16 15','Restaurant Fritschi Luzern']]},
+{id:'munster',n:'Munster',c:'#205396',on:'#fff',s:'Una valle verde dei Vosgi, nidi di cicogna sui tetti e il formaggio che porta il suo nome. Qui c’è il nostro hotel.',i:[
+[L,'Resti dell’abbazia di San Gregorio','L’abbazia benedettina da cui è nata la città: restano parti del chiostro e il palazzo abbaziale.','Accesso libero, in centro','Abbaye Saint-Grégoire Munster Haut-Rhin'],
+[L,'Recinto delle cicogne','Lo spazio dedicato al ritorno della cicogna in Alsazia. Alzate lo sguardo: i nidi sono anche sui tetti del centro.','','Enclos aux Cigognes Munster Alsace'],
+[L,'Maison du Fromage, Gunsbach','Come nasce il munster: caseificio, stalla con le mucche vosgiane, degustazione. Circa un’ora. È a 3 km dal centro, circa 40 minuti a piedi.','Posti limitati a 30 per turno, prenotabili circa 15 giorni prima. +33 3 89 77 90 00','La Maison du Fromage Gunsbach'],
+[C,'Il nome è un monastero','Munster viene dal latino monasterium. I monaci arrivarono intorno al 660, e la tradizione lega a loro anche il formaggio.'],
+[C,'Il dottor Schweitzer','Albert Schweitzer, Nobel per la pace, crebbe a Gunsbach. Un sentiero con 16 pannelli segue i suoi passi nel villaggio.'],
+[C,'Una strada nata in guerra','La Route des Crêtes fu tracciata dall’esercito francese nella Prima guerra mondiale, al riparo dagli osservatori tedeschi.'],
+[P,'L’Abbaye d’Anny','Accanto all’abbazia, con terrazza da cui si vedono volare le cicogne. Munster impanato e insalate.','1 Cour de l’Abbaye. Dalle 10 alle 15 (dom 16), chiuso mercoledì. +33 3 89 30 58 51','L\'Abbaye d\'Anny Munster'],
+[P,'La Table des Malker','Prodotti locali, fonduta di munster e una terrazza sotto le viti. Adatto ai bambini.','4 Grand Rue. Tutti i giorni dalle 11:30. +33 3 89 77 06 17','La table des malker Munster'],
+[P,'Au P’tit Munster','Piccolo e rustico: cordon bleu al munster con spaetzle, a volte pianoforte dal vivo.','30 Rue de la République. 12–13:30 (dom 13), chiuso lunedì. +33 3 89 77 51 93','Au P\'tit Munster']]},
+{id:'riquewihr',n:'Riquewihr',c:'#70aeff',on:'#0e2e59',s:'Il villaggio fortificato tra le vigne: una via principale in salita e cortili da sbirciare.',i:[
+[L,'Rue du Général de Gaulle','La via che attraversa il borgo tra case a graticcio, insegne in ferro battuto e cantine. Deviate nelle corti laterali.','','Rue du Général de Gaulle Riquewihr'],
+[L,'Torre del Dolder','Torre di guardia e porta del 1291, alta 25 metri: museo storico e vista sui tetti fino alla Foresta Nera.','3 €, o 7 € con la Torre dei Ladri; gratis sotto i 15 anni accompagnati. Verificate l’apertura stagionale','Musée du Dolder Riquewihr'],
+[L,'Torre dei Ladri e casa del vignaiolo','L’antica prigione con la sala delle torture, collegata a una casa di vignaioli del Cinquecento.','14 Rue des Juifs. Di norma da aprile a ottobre, con pausa 13–14','Tour des Voleurs Riquewihr'],
+[L,'Vigneti dello Schoenenbourg','Appena fuori dalle mura iniziano i filari del Grand Cru. Bastano venti minuti in salita per avere il borgo ai piedi.','Gratis','Schoenenbourg Riquewihr'],
+[C,'Un pezzo di Württemberg','Per secoli Riquewihr appartenne ai Württemberg, che qui avevano la sede della loro giustizia: da qui la prigione nella torre.'],
+[C,'Muri da ladri','Le pareti della Torre dei Ladri sono spesse da 2 a 5 metri. Nella torre si vede ancora la botola della segreta.'],
+[C,'Natale tutto l’anno','In paese c’è un negozio di decorazioni natalizie aperto anche in piena estate.'],
+[P,'Au Tire-Bouchon','La casa azzurra più fotografata del paese. Choucroute, lumache, stinco d’agnello.','29 Rue du Général de Gaulle. Tutti i giorni 11:45–14:30. +33 3 89 47 91 61','Au Tire Bouchon Riquewihr'],
+[P,'D’Brendelstub','Cucina alsaziana più attuale in un edificio storico; buona la tarte flambée.','48 Rue du Général de Gaulle. 12–14, chiuso martedì e mercoledì. +33 3 89 86 54 54','D\'Brendelstub Riquewihr']]},
+{id:'strasburgo',n:'Strasburgo',c:'#0e2e59',on:'#fff',s:'La cattedrale di arenaria rosa, i canali della Petite France e le winstub del centro.',i:[
+[L,'Cattedrale di Notre-Dame','Facciata gotica come un merletto di pietra, con una sola guglia di 142 metri. Dentro, vetrate medievali e orologio astronomico.','Ingresso libero: di solito 8:30–11:15 e 12:45–17:45, domenica e festivi dalle 14','Cathédrale Notre-Dame de Strasbourg'],
+[L,'Piattaforma panoramica','330 gradini fino a 66 metri: tetti, Vosgi e Foresta Nera.','10 €, ridotto 6 €. Orari stagionali, senza ascensore','Plateforme de la cathédrale de Strasbourg'],
+[L,'Petite France','Canali, chiuse e case dei conciatori. Meglio al mattino presto o dopo cena.','','Petite France Strasbourg'],
+[L,'Barrage Vauban e Ponts Couverts','La terrazza sulla diga seicentesca offre la vista classica su torri, canali e guglia.','Terrazza con orari stagionali. A piedi, circa 15 minuti dalla cattedrale','Barrage Vauban Strasbourg'],
+[L,'Maison Kammerzell','La casa più sontuosa della piazza, con la facciata di legno scolpito fitta di figure e finestre a fondi di bottiglia.','16 Place de la Cathédrale','Maison Kammerzell Strasbourg'],
+[C,'Apostoli alle 12:30','Ogni giorno a mezz’ora dopo mezzogiorno gli apostoli sfilano davanti a Cristo sull’orologio, e un gallo canta. Serve un biglietto a parte: arrivate prima.'],
+[C,'Un nome poco romantico','Petite France deve il nome a un ospedale dove si curava la sifilide, che i tedeschi chiamavano mal francese.'],
+[C,'Goethe e le vertigini','Da studente, Goethe saliva più volte sulla torre della cattedrale per vincere la paura dell’altezza.'],
+[C,'In cima al mondo','Per oltre due secoli, dal 1647 al 1874, la guglia fu l’edificio più alto del mondo.'],
+[P,'Winstub Le Clou','La winstub classica a due passi dalla cattedrale: baeckeoffe, crauti, lucioperca al Riesling.','3 Rue du Chaudron. Tutti i giorni 11:45–14:30. +33 3 88 32 11 67','Winstub Le Clou Strasbourg'],
+[P,'Le Zehnerglock','A gestione familiare da generazioni; stinco con crauti e torta di mele.','4 Rue du Vieil-Hôpital. Tutti i giorni dalle 11:30 (lun–ven fino alle 14). +33 3 88 23 17 42','Winstub Le Zehnerglock Strasbourg'],
+[P,'La Vieille Enseigne','Sala raccolta e bella carta dei vini, con annate vecchie. Provate le lumache.','9 Rue des Tonneliers. 12–14, chiuso martedì. +33 3 88 75 95 11','Winstub La Vieille Enseigne Strasbourg']]},
+{id:'colmar',n:'Colmar',c:'#0759c6',on:'#fff',s:'Facciate color pastello sull’acqua e uno dei capolavori assoluti della pittura europea.',i:[
+[L,'Petite Venise','Le case dei pescatori lungo la Lauch. La foto classica si fa dal ponte di Rue de Turenne; quando il tempo lo permette si gira in barca.','','Petite Venise Colmar'],
+[L,'Museo Unterlinden','In un convento medievale, l’Altare di Issenheim (1512–1516): da solo vale il viaggio. Calcolate un paio d’ore.','14 €, ridotto 12 €, gratis sotto i 12 anni. 9–18, ultimo ingresso 17:30. Chiuso martedì, 1/1, 1/5, 1/11 e 25/12','Musée Unterlinden Colmar'],
+[L,'Maison Pfister','Casa del 1537 costruita per un ricco cappellaio: balcone di legno, torretta e pareti dipinte.','11 Rue des Marchands, dall’esterno','Maison Pfister Colmar'],
+[L,'Koïfhus','La vecchia dogana del 1480, con il tetto di tegole colorate: è l’edificio pubblico più antico della città.','Place de l’Ancienne Douane','Koïfhus Colmar'],
+[L,'Museo Bartholdi','La casa natale dello scultore della Statua della Libertà, con modelli e bozzetti.','30 Rue des Marchands. Verificate i giorni di apertura','Musée Bartholdi Colmar'],
+[C,'Quante sono le teste?','La Maison des Têtes, del 1609, è coperta di volti grotteschi. C’è chi ne conta 106 e chi 111: provateci voi, in 19 Rue des Têtes.'],
+[C,'La Libertà alla rotonda','All’ingresso nord della città c’è una copia della Statua della Libertà alta 12 metri, omaggio al concittadino Bartholdi.'],
+[C,'I tetti dei conciatori','Nel quartiere dei Tanneurs le case sono alte e con sottotetti aperti: lassù si asciugavano le pelli.'],
+[P,'Wistub de la Petite Venise','Nel cuore del quartiere sull’acqua, sala calda e cucina curata; ottimo lo stinco.','4 Rue de la Poissonnerie. Tutti i giorni 12–15. +33 3 89 41 72 59','Wistub de la Petite Venise Colmar'],
+[P,'Wistub Brenner','Terrazza accanto al ponte più fotografato. Foie gras, tarte à l’oignon, pesce.','1 Rue Turenne. Tutti i giorni 12–16. +33 3 89 41 42 33','Wistub Brenner Colmar'],
+[P,'Schwendi','Birreria sulla piazza della dogana, orario continuato: utile se si fa tardi.','23–25 Grand Rue. Tutti i giorni 11:30–21:30. +33 3 89 23 66 26','Schwendi Bier und Wistub Colmar']]}];
+const kinds=[[L,'Da vedere'],[C,'Curiosità'],[P,'Per pranzo']];
+let fav=new Set(store.get('alsazia-pref',[])),f=store.get('alsazia-filtro','tutto'),mine=[],db=null;
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 14.5 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.500 14.500 12 20 12 20z"/></svg>',bin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+$('f-stop').innerHTML=stops.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');
+$('main').innerHTML=stops.map(s=>`<section id="${s.id}"><div class="top" style="--c:${s.c};--on:${s.on}"><div class="in"><div><h2>${s.n}</h2><p>${s.s}</p></div><svg viewBox="0 0 210 150" aria-hidden="true">${art[s.id]}</svg></div></div><div class="in body"></div></section>`).join('');
+function row(it){
+ const a=el('article','','it'),h=el('h4',it.t);a.append(h);
+ const b=el('button','','ic');b.type='button';
+ if(it.doc){h.append(' ',el('span','aggiunto da voi','mine'));b.innerHTML=bin;b.setAttribute('aria-label','Elimina '+it.t);let armed=0;
+  b.onclick=async()=>{if(!armed){armed=1;b.style.background='var(--panel)';$('say').textContent='Tocca di nuovo per eliminare';h.append(el('small','Tocca di nuovo il cestino per eliminare'));return}
+   try{await db.doc('scoperte/'+it.doc).delete()}catch{h.append(el('small','Non è stato possibile eliminare.'))}}}
+ else{b.innerHTML=heart;b.setAttribute('aria-label','Preferito: '+it.t);b.setAttribute('aria-pressed',fav.has(it.id));
+  b.onclick=()=>{fav.has(it.id)?fav.delete(it.id):fav.add(it.id);store.set('alsazia-pref',[...fav]);b.setAttribute('aria-pressed',fav.has(it.id));if(f==='pref')draw()}}
+ a.append(b);const d=el('div',it.d);if(it.p)d.append(el('small',it.p));
+ if(it.m){const l=el('a','Apri in Google Maps');l.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.m);d.append(l)}
+ a.append(d);return a}
+function draw(){
+ document.querySelectorAll('.flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ for(const s of stops){const box=$(s.id).querySelector('.body');box.replaceChildren();
+  const all=[...s.i.map(([k,t,d,p,m])=>({k,t,d,p,m,id:s.id+'/'+t})),...mine.filter(x=>x.stop===s.id).map(x=>({k:x.kind,t:String(x.title||''),d:String(x.note||''),doc:x.doc}))];
+  for(const [k,n] of kinds){if(f!=='tutto'&&f!=='pref'&&f!==k)continue;
+   const l=all.filter(x=>x.k===k&&(f!=='pref'||fav.has(x.id)));if(!l.length)continue;
+   const g=el('div');g.append(el('h3',n),...l.map(row));box.append(g)}
+  box.classList.toggle('one',box.children.length<2);
+  if(!box.children.length)box.append(el('p','Nessun preferito qui: tocca il cuore accanto a un luogo per salvarlo su questo telefono.','none'))}
+}
+document.querySelectorAll('.top svg').forEach((s,i)=>{const a=s.innerHTML;s.innerHTML='<defs><linearGradient id="gl'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#0e2e59" stop-opacity=".22"/></linearGradient><mask id="mk'+i+'" class="mk">'+a+'</mask></defs>'+a+'<g class="rim">'+a+'</g><rect width="210" height="150" fill="url(#gl'+i+')" mask="url(#mk'+i+')"/>'});
+const cam=$('camera');cam.value=store.get('alsazia-camera','');cam.oninput=()=>store.set('alsazia-camera',cam.value.trim());
+const say=el('p');say.id='say';say.setAttribute('role','status');say.style.cssText='position:absolute;left:-9999px';document.body.append(say);
+document.querySelector('.flt').onclick=e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;store.set('alsazia-filtro',f);draw();syncTab()}};
+draw();
+const links=[...document.querySelectorAll('.nav a')],nb=document.querySelector('.nav div');
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on)nb.scrollTo({left:a.offsetLeft-60})})},{rootMargin:'-20% 0px -75% 0px'});
+links.forEach(a=>io.observe($(a.hash.slice(1))));
+const msg=t=>$('msg').textContent=t;
+$('fm').onsubmit=async e=>{e.preventDefault();const title=$('f-title').value.trim();if(!title||!db)return;$('f-go').disabled=true;msg('Salvataggio…');
+ try{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await db.doc('scoperte/'+id).set({stop:$('f-stop').value,kind:$('f-kind').value,title,note:$('f-note').value.trim(),at:Date.now()});
+  msg('Aggiunto a '+stops.find(s=>s.id===$('f-stop').value).n+'.');$('f-title').value=$('f-note').value=''}
+ catch{msg('Non salvato: serve il permesso di modifica su questa pagina.')}
+ $('f-go').disabled=false};
+const giorni={tutti:'Tutto il viaggio',g3:'Domenica 3 gennaio',g4:'Lunedì 4 gennaio',g5:'Martedì 5 gennaio'},tipi={rifl:'Riflessione',appro:'Approfondimento'};let schede=null;
+function drawSchede(){const box=$('schede');box.replaceChildren();
+ if(!schede){box.append(el('p','Le schede si caricano quando apri la pagina dal tuo account Claude.','none'));return}
+ if(!schede.length){box.append(el('p','Per ora non ci sono schede.','none'));return}
+ for(const g in giorni){const l=schede.filter(x=>((x.giorno in giorni)?x.giorno:'tutti')===g);if(!l.length)continue;box.append(el('h4',giorni[g],'sg'));
+  for(const x of l){const d=el('details','','card'),s=el('summary');s.append(el('span',tipi[x.tipo]||'Scheda','k'),el('strong',String(x.titolo||'')));d.append(s,el('p',String(x.testo||''),'tx'));
+   const b=el('button','Elimina scheda','del');b.type='button';let armed=0;
+   b.onclick=async()=>{if(!armed){armed=1;b.textContent='Tocca di nuovo per eliminare';return}try{await db.doc('schede/'+x.doc).delete()}catch{b.textContent='Non è stato possibile eliminare'}};
+   d.append(b);box.append(d)}}}
+drawSchede();
+const tabs=[...document.querySelectorAll('.tab button')];let zone='';
+const syncTab=()=>{const k=zone||(f==='pref'||f==='pranzo'?f:'home');tabs.forEach(b=>b.setAttribute('aria-current',b.dataset.t===k))};
+document.querySelector('.tab').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+ if(t==='home'){f='tutto';store.set('alsazia-filtro',f);draw();zone='';scrollTo({top:0})}
+ else if(t==='pref'||t==='pranzo'){f=t;store.set('alsazia-filtro',f);draw();zone='';$('lucerna').scrollIntoView()}
+ else{zone=t;$(t==='chiesa'?'spirito':'spartiti').scrollIntoView()}
+ syncTab()};
+const zones={spirito:'chiesa',spartiti:'spartiti'};
+const zo=new IntersectionObserver(es=>{for(const e of es){const z=zones[e.target.id];if(e.isIntersecting)zone=z;else if(zone===z)zone=''}syncTab()},{rootMargin:'-35% 0px -55% 0px'});
+zo.observe($('spirito'));zo.observe($('spartiti'));syncTab();
+let spartiti=null,assets=null;
+function drawSpartiti(){const box=$('spartiti-list');box.replaceChildren();
+ if(!spartiti){box.append(el('p','Gli spartiti si caricano quando apri la pagina dal tuo account Claude.','none'));return}
+ if(!spartiti.length){box.append(el('p','Ancora nessuno spartito: caricane uno con il modulo qui sotto.','none'));return}
+ for(const x of spartiti){const a=el('article','','sp-it'),url=encodeURI(String(x.asset||'')),tipo=String(x.tipo||'');
+  if(tipo.startsWith('image/')){const im=el('img');im.src=url;im.alt='';im.loading='lazy';a.append(im)}
+  const t=el('div');t.append(el('h4',String(x.titolo||'Spartito')));if(x.note)t.append(el('p',String(x.note)));
+  const l=el('a',tipo.includes('pdf')?'Apri il PDF':'Apri lo spartito');l.href='#spartiti';l.onclick=e=>{e.preventDefault();openViewer(x)};t.append(l);a.append(t);
+  box.append(a)}}
+drawSpartiti();
+const PDFJS='lib/';let pdfLib=null,vDoc=null,vZoom=1,rendering=0;
+const loadPdf=()=>pdfLib||(pdfLib=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=()=>{const p=window.pdfjsLib;if(!p)return ko();p.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(p)};s.onerror=()=>{pdfLib=null;ko()};document.head.append(s)}));
+async function renderPages(){if(!vDoc)return;const my=++rendering,box=$('v-pages'),w=Math.max(box.clientWidth-44,200),dpr=Math.min(devicePixelRatio||1,2);box.replaceChildren();
+ for(let i=1;i<=vDoc.numPages;i++){const pg=await vDoc.getPage(i);if(my!==rendering)return;const s=w/pg.getViewport({scale:1}).width*vZoom,vp=pg.getViewport({scale:s*dpr}),c=document.createElement('canvas');
+  c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);c.style.width=Math.floor(vp.width/dpr)+'px';c.setAttribute('role','img');c.setAttribute('aria-label','Pagina '+i+' di '+vDoc.numPages);box.append(c);
+  await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}}
+async function openViewer(x){const v=$('viewer'),box=$('v-pages'),url=encodeURI(String(x.asset||''));$('v-title').textContent=String(x.titolo||'Spartito');box.replaceChildren();vZoom=1;vDoc=null;rendering++;
+ v.hidden=false;document.body.style.overflow='hidden';$('v-close').focus();
+ if(String(x.tipo||'').startsWith('image/')){const im=el('img');im.src=url;im.alt=String(x.titolo||'Spartito');box.append(im);return}
+ const st=el('p','Apro lo spartito…','v-st');box.append(st);
+ try{const lib=await loadPdf(),task=lib.getDocument({url});task.onProgress=p=>{if(p.total)st.textContent='Apro lo spartito… '+Math.min(100,Math.round(p.loaded/p.total*100))+'%'};const d=await task.promise;if($('viewer').hidden){d.destroy();return}vDoc=d;await renderPages()}
+ catch{st.textContent='Non è stato possibile aprire lo spartito. Controlla la connessione e riprova.'}}
+function closeViewer(){$('viewer').hidden=true;document.body.style.overflow='';rendering++;try{vDoc?.destroy()}catch{}vDoc=null;$('v-pages').replaceChildren()}
+$('v-close').onclick=closeViewer;
+$('v-in').onclick=()=>{if(!vDoc)return;vZoom=Math.min(vZoom+.25,3);renderPages()};
+$('v-out').onclick=()=>{if(!vDoc)return;vZoom=Math.max(vZoom-.25,.5);renderPages()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden)closeViewer()});
+const pmsg=t=>$('p-msg').textContent=t;
+$('pf').onsubmit=async e=>{e.preventDefault();const file=$('p-file').files[0],titolo=$('p-title').value.trim();if(!file||!titolo||!assets||!db)return;$('p-go').disabled=true;pmsg('Caricamento…');
+ try{const r=await assets.upload(file),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  await db.doc('spartiti/'+id).set({titolo,asset:r.id,tipo:r.contentType||file.type,note:$('p-note').value.trim(),at:Date.now()});
+  pmsg('Spartito caricato.');$('pf').reset()}
+ catch(err){pmsg(err?.code==='unsupported_type'&&err.message?err.message:'Non caricato: serve il permesso di modifica su questa pagina.')}
+ $('p-go').disabled=false};
+const smsg=t=>$('s-msg').textContent=t;
+$('sf').onsubmit=async e=>{e.preventDefault();const titolo=$('s-title').value.trim();if(!titolo||!db)return;$('s-go').disabled=true;smsg('Salvataggio…');
+ try{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await db.doc('schede/'+id).set({giorno:$('s-day').value,tipo:$('s-kind').value,titolo,testo:$('s-text').value.trim(),at:Date.now()});
+  smsg('Scheda aggiunta.');$('s-title').value=$('s-text').value=''}
+ catch{smsg('Non salvata: serve il permesso di modifica su questa pagina.')}
+ $('s-go').disabled=false};
+spartiti=[{titolo:'Canti',asset:'spartiti/canti.pdf',tipo:'application/pdf'},{titolo:'Accordi',asset:'spartiti/accordi.pdf',tipo:'application/pdf'}];drawSpartiti();schede=[];drawSchede();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+</body>
+</html>
