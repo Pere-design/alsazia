@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="it">
+<!--
+================================================================================
+  ALSAZIA LOW COST - guida di viaggio che funziona offline
+================================================================================
+  COME MODIFICARE QUESTO FILE DA GITHUB
+  1. Apri index.html e premi la matita ("Edit this file").
+  2. Premi Ctrl+F (Cmd+F su Mac) e cerca il nome della sezione, per esempio
+     "SEZIONE 5". Ogni sezione comincia con un riquadro come questo.
+  3. Premi "Commit changes". Dopo un minuto circa il sito si aggiorna; chi lo ha
+     già aperto vede la nuova versione alla prima visita con internet.
+
+  INDICE
+    SEZIONE 1   Titolo e impostazioni della pagina
+    SEZIONE 2   Stile: colori, caratteri, componenti Material     (CSS)
+    SEZIONE 3   Struttura delle schermate                         (HTML)
+    SEZIONE 4   I LUOGHI                       <- si modifica spesso
+    SEZIONE 5   LE SCHEDE: vedere, pranzare, informazioni, curiosità
+                                               <- si modifica spesso
+    SEZIONE 6   L'ITINERARIO                   <- si modifica spesso
+    SEZIONE 7   GLI SPARTITI DEL SITO          <- si modifica spesso
+    SEZIONE 8   Funzioni di base e memoria del telefono (localStorage)
+    SEZIONE 9   Navigazione tra le schermate
+    SEZIONE 10  Esplora: filtri, ricerca, preferiti
+    SEZIONE 11  Itinerario
+    SEZIONE 12  Spartiti: elenco, importazione, lettore JPG e PDF
+    SEZIONE 13  Uso offline e installazione
+
+  Per cambiare i contenuti bastano le sezioni 4, 5, 6 e 7.
+================================================================================
+-->
+<head>
+
+<!-- ===========================================================================
+  SEZIONE 1 - TITOLO E IMPOSTAZIONI DELLA PAGINA
+============================================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alsazia low cost</title>
+<meta name="description" content="Tre giorni tra Lucerna, Munster, Riquewihr, Strasburgo e Colmar spendendo poco.">
+<meta name="theme-color" content="#006a6a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<!-- ===========================================================================
+  SEZIONE 2 - STILE (CSS)
+  2a colori | 2b base | 2c barre | 2d chip e ricerca | 2e schede
+  2f itinerario | 2g spartiti e lettore | 2h schermi larghi
+============================================================================ -->
+<style>
+/* --- 2a. COLORI. Il secondo blocco vale quando il telefono è in tema scuro --- */
+:root{
+  color-scheme:light dark;
+  --primario:#006a6a;        --su-primario:#ffffff;
+  --contenitore:#b8ecea;     --su-contenitore:#00201f;   /* elementi selezionati */
+  --accento:#b3264a;                                     /* cuori ed eliminazioni */
+  --sfondo:#f5fbfa;          --superficie:#e7f1f0;       /* pagina e schede */
+  --testo:#161d1d;           --testo2:#3f4948;
+  --bordo:#a9b7b6;
+  --ombra:0 1px 3px #0004,0 4px 10px #0002;
+}
+@media (prefers-color-scheme:dark){:root{
+  --primario:#80d5d3;        --su-primario:#003736;
+  --contenitore:#1f4f4f;     --su-contenitore:#cdf5f3;
+  --accento:#ffb1c0;
+  --sfondo:#0e1514;          --superficie:#1a2221;
+  --testo:#dde4e3;           --testo2:#bec9c8;
+  --bordo:#55615f;
+}}
+
+/* --- 2b. BASE --- */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sfondo);color:var(--testo);font:16px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h2{font-size:24px;font-weight:500;line-height:1.25}
+h3{font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--primario);outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:1080px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.vista>h2{margin:24px 0 4px}
+.nota{color:var(--testo2);font-size:15px;max-width:65ch}
+
+/* --- 2c. BARRA IN ALTO, NAVIGAZIONE IN BASSO, MESSAGGI --- */
+.alto{position:sticky;top:0;z-index:5;background:var(--primario);color:var(--su-primario);padding-top:env(safe-area-inset-top);box-shadow:var(--ombra)}
+.alto div{max-width:1080px;margin:auto;min-height:60px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px}
+.alto h1{font-size:21px;font-weight:500;flex:1}
+.stato{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:22px;font-size:14px}
+.basso{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;background:var(--superficie);padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 4px #0003}
+.basso a{flex:1;max-width:150px;display:grid;justify-items:center;gap:3px;text-decoration:none;color:var(--testo2);font-size:13px;font-weight:500}
+.basso span{padding:4px 20px;border-radius:16px;display:block;transition:background .2s}
+.basso svg{display:block}
+.basso a[aria-current]{color:var(--testo);font-weight:700}
+.basso a[aria-current] span{background:var(--contenitore);color:var(--su-contenitore)}
+#avviso{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:auto;background:#2b3231;color:#ecf2f1;border-radius:6px;padding:14px 16px;box-shadow:var(--ombra);opacity:0;transform:translateY(20px);pointer-events:none;transition:.2s}
+#avviso.su{opacity:1;transform:none}
+
+/* --- 2d. ILLUSTRAZIONE, RICERCA E CHIP DEI FILTRI --- */
+.copertina{margin:16px 0;border-radius:24px;overflow:hidden;background:#a5dde0}
+.copertina svg{display:block;width:100%;height:clamp(180px,48vw,320px)}
+.cerca{display:flex;align-items:center;gap:12px;background:var(--superficie);border-radius:28px;padding:0 18px;color:var(--testo2)}
+.cerca input{flex:1;height:56px;border:0;background:none;font-size:16px;color:var(--testo);outline:0}
+.cerca:focus-within{outline:2px solid var(--primario)}
+.gruppo{font-size:14px;font-weight:600;color:var(--testo2);margin:16px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--bordo);font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--contenitore);color:var(--su-contenitore);border-color:transparent}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.conto{margin:18px 0 10px;color:var(--testo2);font-size:15px}
+
+/* --- 2e. SCHEDE --- */
+.griglia{display:grid;gap:12px}
+.scheda{background:var(--superficie);border-radius:16px;padding:14px 8px 14px 16px;display:grid;grid-template-columns:40px 1fr 44px;gap:0 12px;align-content:start}
+.tondo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c,var(--primario));color:#fff}
+.scheda small,.tipo{color:var(--testo2);font-size:14px}
+.corpo{grid-column:1/-1;padding:8px 8px 0 0;display:grid;gap:6px}
+.corpo small{display:block}
+.costo{justify-self:start;background:var(--contenitore);color:var(--su-contenitore);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+.tondino{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--accento)}
+.tondino[aria-pressed=true] svg{fill:currentColor}
+.testuale{display:inline-flex;align-items:center;min-height:44px;color:var(--primario);font-weight:600;text-decoration:none}
+.vuoto{padding:32px 16px;text-align:center;color:var(--testo2)}
+button:active,.testuale:active{opacity:.7}
+
+/* --- 2f. ITINERARIO --- */
+.giorno{background:var(--superficie);border-radius:20px;padding:18px 16px 8px;margin-top:16px}
+.giorno>p{color:var(--testo2)}
+.passo{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--bordo);cursor:pointer}
+.giorno .passo:first-of-type{margin-top:12px}
+.passo input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--primario)}
+.passo b{display:block}
+.passo:has(:checked) b{text-decoration:line-through;color:var(--testo2)}
+
+/* --- 2g. SPARTITI E LETTORE A TUTTO SCHERMO --- */
+.pieno{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:16px;background:var(--primario);color:var(--su-primario);font-weight:600;margin:16px 0}
+.riga{display:grid;grid-template-columns:1fr 44px;align-items:center;background:var(--superficie);border-radius:16px;padding:4px 8px 4px 4px}
+.riga.fissa{grid-template-columns:1fr}
+.apri{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 12px;min-height:60px;border-radius:12px}
+.apri span{overflow-wrap:anywhere}.apri small{display:block;color:var(--testo2);font-size:14px}
+#lettore{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#3b4241;color:#fff;overflow:hidden}
+#lettore[open]{display:flex;flex-direction:column}
+.comandi{display:flex;align-items:center;gap:2px;background:#161d1d;padding:env(safe-area-inset-top) 4px 0;min-height:56px}
+.comandi button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.comandi p{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+#foglio{flex:1;overflow:auto;overscroll-behavior:contain}
+#pagine{margin:auto;padding:8px 0 calc(24px + env(safe-area-inset-bottom));display:grid;gap:8px}
+#pagine img,#pagine canvas{display:block;width:100%;height:auto;background:#fff}
+.pagina{background:#fff}
+
+/* --- 2h. SCHERMI LARGHI (tablet, computer) --- */
+@media (min-width:700px){.griglia{grid-template-columns:1fr 1fr}.chips{flex-wrap:wrap}}
+@media (min-width:1000px){#lista{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+
+<!-- ===========================================================================
+  SEZIONE 3 - STRUTTURA DELLE SCHERMATE (HTML)
+  Qui ci sono solo i contenitori: i testi del viaggio sono nelle sezioni 4-7.
+============================================================================ -->
+<body>
+
+<!-- Icone riutilizzate in tutta la pagina -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-strada" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></symbol>
+  <symbol id="i-cuore" viewBox="0 0 24 24"><path d="M12 20S3.5 14.5 3.5 8.800A4.6 4.6 0 0 1 12 6.400a4.6 4.6 0 0 1 8.5 2.400C20.5 14.5 12 20 12 20z"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/></symbol>
+  <symbol id="i-lente" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-vedere" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-pranzo" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0v3h-7z"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-6.5"/></symbol>
+  <symbol id="i-scarica" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-piu" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-meno" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cestino" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</svg>
+
+<!-- Barra in alto. Il pulsante a destra dice se il sito è già scaricato -->
+<header class="alto"><div><h1>Alsazia low cost</h1><button class="stato" id="stato"><svg class="ic"><use href="#i-scarica"/></svg><span id="statoTesto">Scarico…</span></button></div></header>
+
+<main>
+<!-- Schermata ESPLORA -->
+<section class="vista" id="v-esplora">
+  <div class="copertina">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Case a graticcio lungo un canale, con una cicogna nel nido">
+  <defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5dde0"/><stop offset="1" stop-color="#fbe3b4"/></linearGradient>
+  <g id="win"><rect width="26" height="34" fill="#fff"/><path d="M3 3h9v28H3zM14 3h9v28h-9z" fill="#24505a"/><path d="M-4 34h34v7H-4z" fill="#5b3022"/><g fill="#d3224a"><circle cy="33" r="5"/><circle cx="9" cy="31" r="6"/><circle cx="19" cy="33" r="5"/><circle cx="27" cy="31" r="5"/></g></g>
+  <g id="ho"><path d="M0 290V100L80 8l80 92v190z" fill="currentColor"/><path d="M128 63l32 37v190h-32z" opacity=".13"/><path d="M3 290V100M157 290V100M0 102h160M0 178h160M36 60h88M80 14v46M54 102V60M106 102V60M80 102v76M4 174l30-68M156 174l-30-68" stroke="#5b3022" stroke-width="7" fill="none"/><path d="M-12 112L80 4l92 108" fill="none" stroke="#8f3a2b" stroke-width="15" stroke-linejoin="round"/><use href="#win" x="41" y="122"/><use href="#win" x="93" y="122"/><use href="#win" x="22" y="200"/><path d="M74 290v-66q26-24 52 0v66z" fill="#5b3022"/></g>
+  </defs>
+  <rect width="1200" height="420" fill="url(#sk)"/><path d="M0 230Q150 120 330 190T640 130T960 180T1200 140V360H0z" fill="#8dc3b7"/><path d="M0 270Q200 190 420 240T820 210T1200 230V360H0z" fill="#5da28f"/>
+  <path d="M690 354V130h26l10-90 10 90h26v224z" fill="#c98476"/><path d="M740 130h22v224h-22z" fill="#a9665b"/><circle cx="726" cy="170" r="13" fill="#fbe3b4"/>
+  <g transform="translate(0 68)"><use href="#ho" x="-20" color="#e98b6d"/><use href="#ho" x="150" color="#f4c84e"/><use href="#ho" x="322" color="#7cc0a4"/><use href="#ho" x="494" color="#3f82c4"/><use href="#ho" x="792" color="#f2a5a0"/><use href="#ho" x="962" color="#f4c84e"/><use href="#ho" x="1130" color="#7cc0a4"/></g>
+  <g transform="translate(574 66)"><path d="M-30 0q30 16 60 0l-6 12h-48z" fill="#6d4a2c"/><path d="M-3 2v-22M5 2v-22" stroke="#e2552f" stroke-width="3"/><path d="M-26-26q14-22 34-14l6-20q3-9 12-6l-4 8q-2 26-10 32-14 12-38 0z" fill="#fff"/><path d="M-32-24q10-10 24-8 8 6 2 10-12 6-26-2z" fill="#1d2b2e"/><path d="M23-64l26 7-25-1z" fill="#e2552f"/></g>
+  <path d="M0 352h1200v16H0z" fill="#d9b48b"/><path d="M0 366h1200v54H0z" fill="#146f78"/><path d="M602 382h136l-16 24H620z" fill="#5b3022"/><circle cx="650" cy="368" r="7" fill="#f2c4a4"/><path d="M640 383q0-12 10-12t10 12z" fill="#d3224a"/><circle cx="684" cy="368" r="7" fill="#f2c4a4"/><path d="M674 383q0-12 10-12t10 12z" fill="#f4c84e"/>
+  </svg></div>
+  <label class="cerca"><svg class="ic"><use href="#i-lente"/></svg><input id="cerca" type="search" placeholder="Cerca, per esempio cicogne" aria-label="Cerca nelle schede"></label>
+  <p class="gruppo" id="g1">Luogo</p><div class="chips" id="filtroLuogo" role="group" aria-labelledby="g1"></div>
+  <p class="gruppo" id="g2">Cosa cerchi</p><div class="chips" id="filtroTipo" role="group" aria-labelledby="g2"></div>
+  <p class="conto" id="conto" role="status"></p>
+  <div class="griglia" id="lista"></div>
+</section>
+
+<!-- Schermata ITINERARIO -->
+<section class="vista" id="v-itinerario" hidden>
+  <h2>Tre giorni, con i mezzi</h2>
+  <p class="nota">Due notti a Colmar e spostamenti in treno e bus. Spunta le tappe man mano: restano salvate sul telefono.</p>
+  <div id="giorni"></div>
+</section>
+
+<!-- Schermata PREFERITI -->
+<section class="vista" id="v-preferiti" hidden>
+  <h2>I tuoi preferiti</h2><div class="griglia" id="listaPreferiti" style="margin-top:16px"></div>
+</section>
+
+<!-- Schermata SPARTITI -->
+<section class="vista" id="v-spartiti" hidden>
+  <h2>Spartiti</h2>
+  <p class="nota">Aggiungi JPG o PDF dal telefono: restano solo su questo dispositivo e si aprono anche senza rete.</p>
+  <button class="pieno" id="aggiungi"><svg class="ic"><use href="#i-piu"/></svg>Aggiungi dal telefono</button>
+  <input type="file" id="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" multiple hidden>
+  <div class="griglia" id="listaSpartiti"></div>
+</section>
+</main>
+
+<!-- Navigazione in basso -->
+<nav class="basso" aria-label="Sezioni">
+  <a href="#esplora"><span><svg class="ic"><use href="#i-bussola"/></svg></span>Esplora</a>
+  <a href="#itinerario"><span><svg class="ic"><use href="#i-strada"/></svg></span>Itinerario</a>
+  <a href="#preferiti"><span><svg class="ic"><use href="#i-cuore"/></svg></span>Preferiti</a>
+  <a href="#spartiti"><span><svg class="ic"><use href="#i-nota"/></svg></span>Spartiti</a>
+</nav>
+
+<!-- Lettore degli spartiti a tutto schermo -->
+<dialog id="lettore" aria-labelledby="titoloSpartito">
+  <div class="comandi">
+    <button id="chiudi" aria-label="Chiudi"><svg class="ic"><use href="#i-chiudi"/></svg></button><p id="titoloSpartito"></p>
+    <button id="rimpicciolisci" aria-label="Rimpicciolisci"><svg class="ic"><use href="#i-meno"/></svg></button>
+    <button id="ingrandisci" aria-label="Ingrandisci"><svg class="ic"><use href="#i-piu"/></svg></button>
+  </div>
+  <div id="foglio" tabindex="0"><div id="pagine"></div></div>
+</dialog>
+<div id="avviso" role="status"></div>
+
+<script>
+/* =============================================================================
+  SEZIONE 4 - I LUOGHI
+  id      nome breve, minuscolo e senza spazi: si usa nelle schede (sezione 5)
+  nome    quello che si legge sullo schermo
+  colore  colore del tondo nelle schede (scuro, perché l'icona è bianca)
+  Per aggiungere un luogo copia una riga e cambia i valori.
+============================================================================= */
+const LUOGHI = [
+  { id: 'lucerna',    nome: 'Lucerna',       colore: '#a8331f' },
+  { id: 'munster',    nome: 'Munster',       colore: '#8a5a00' },
+  { id: 'riquewihr',  nome: 'Riquewihr',     colore: '#2866a8' },
+  { id: 'strasburgo', nome: 'Strasburgo',    colore: '#8d2f3c' },
+  { id: 'colmar',     nome: 'Colmar',        colore: '#1d6b57' },
+  { id: 'generale',   nome: 'Tutto il viaggio', colore: '#4f5b7a' },
+];
+
+/* =============================================================================
+  SEZIONE 5 - LE SCHEDE
+  Ogni scheda sta tra { } e finisce con una virgola. Campi:
+    luogo   uno degli id della sezione 4
+    tipo    'vedere' | 'pranzo' | 'info' | 'curiosita'
+    nome    titolo della scheda
+    testo   descrizione
+    costo   (facoltativo) scrivi esattamente 'Gratis' perché compaia nel filtro
+    dove    (facoltativo) indirizzo, orari, telefono
+    mappa   (facoltativo) testo da cercare su Google Maps
+    link    (facoltativo) indirizzo di un sito, completo di https://
+
+  ATTENZIONE: scrivi gli apostrofi così ’ oppure racchiudi il testo tra " ".
+  Un apostrofo dritto dentro ' ' interrompe il testo e blocca la pagina.
+============================================================================= */
+const SCHEDE = [
+
+  /* ---------------------------- 5a. LUCERNA ---------------------------- */
+  { luogo: 'lucerna', tipo: 'vedere', nome: 'Kapellbrücke', costo: 'Gratis',
+    testo: 'Il ponte coperto del XIV secolo, lungo oltre 200 metri, con la torre ottagonale in mezzo al fiume. Di sera è illuminato.',
+    dove: 'Sempre aperto', mappa: 'Kapellbrücke Luzern' },
+  { luogo: 'lucerna', tipo: 'vedere', nome: 'Monumento al Leone', costo: 'Gratis',
+    testo: 'Un leone morente di dieci metri scolpito nella roccia, in memoria delle guardie svizzere cadute a Parigi nel 1792.',
+    dove: 'Aperto tutto l’anno', mappa: 'Löwendenkmal Luzern' },
+  { luogo: 'lucerna', tipo: 'vedere', nome: 'Mura della Musegg', costo: 'Gratis',
+    testo: 'Nove torri medievali; quattro si possono salire. È la vista migliore sulla città senza pagare una funivia.',
+    dove: 'Dal 1º aprile al 1º novembre, 8–19', mappa: 'Museggmauer Luzern' },
+  { luogo: 'lucerna', tipo: 'pranzo', nome: 'Twiny Station', costo: '€',
+    testo: 'Panini caldi da asporto, abbondanti: quello con la cotoletta di pollo è il più lodato.',
+    dove: 'Rössligasse 13. Lun–ven 10–18:30, sab 10–17, chiuso domenica', mappa: 'Twiny Station Luzern' },
+  { luogo: 'lucerna', tipo: 'pranzo', nome: 'Coop Restaurant', costo: '€',
+    testo: 'Self-service al quarto piano del grande magazzino. Si paga in base al contenitore o al piatto.',
+    dove: 'Rössligasse 18/20. Lun–ven 9–19 (gio 20), sab 9–17, chiuso domenica', mappa: 'Coop Restaurant Luzern City' },
+  { luogo: 'lucerna', tipo: 'pranzo', nome: 'Tenz Momo in stazione', costo: '€',
+    testo: 'Ravioli tibetani da mangiare al volo prima del treno. Aperto anche la domenica.',
+    dove: 'Zentralstrasse 1. Lun–ven 9–22, sab e dom 10–22', mappa: 'Tenz Momo Luzern Bahnhof' },
+  { luogo: 'lucerna', tipo: 'info', nome: 'Dormire: Backpackers Luzern',
+    testo: 'Ostello curato vicino al lago, a sud della stazione. Prenotate presto: a Lucerna i letti economici sono pochi.',
+    dove: 'Alpenquai 42. +41 41 511 82 41', mappa: 'Backpackers Luzern' },
+  { luogo: 'lucerna', tipo: 'info', nome: 'La tappa più cara',
+    testo: 'Si paga in franchi e i ristoranti costano più che in Francia. Pranzo da asporto, borraccia riempita alle fontane e cena una volta passato il confine.' },
+  { luogo: 'lucerna', tipo: 'curiosita', nome: 'L’orologio che anticipa',
+    testo: 'L’orologio della Zytturm, del 1535, ha il privilegio di battere le ore un minuto prima di tutti gli altri in città.' },
+
+  /* ---------------------------- 5b. MUNSTER ---------------------------- */
+  { luogo: 'munster', tipo: 'vedere', nome: 'Abbazia di San Gregorio', costo: 'Gratis',
+    testo: 'Resti del chiostro e palazzo abbaziale, da cui è nata la città.', mappa: 'Abbaye Saint-Grégoire Munster Haut-Rhin' },
+  { luogo: 'munster', tipo: 'vedere', nome: 'Le cicogne',
+    testo: 'I nidi si vedono sui tetti del centro; vicino c’è anche il recinto dedicato al loro ritorno in Alsazia.', mappa: 'Enclos aux Cigognes Munster Alsace' },
+  { luogo: 'munster', tipo: 'vedere', nome: 'Maison du Fromage, Gunsbach',
+    testo: 'Come nasce il formaggio munster: caseificio, stalla e assaggio, in circa un’ora. È a 3 km, una fermata di treno o una passeggiata.',
+    dove: 'Posti limitati, da prenotare. +33 3 89 77 90 00', mappa: 'La Maison du Fromage Gunsbach' },
+  { luogo: 'munster', tipo: 'pranzo', nome: 'Blé & Tradition', costo: '€',
+    testo: 'Panetteria artigianale: perfetta per farsi il pranzo al sacco.',
+    dove: '48 Grand Rue. Mar–ven 7–18, sab 7–17, chiuso domenica e lunedì', mappa: 'Blé & Tradition Munster' },
+  { luogo: 'munster', tipo: 'pranzo', nome: 'L’Enfariné', costo: '€',
+    testo: 'Panini, ottime quiche e dolci.',
+    dove: '16 Rue Saint-Grégoire. Mar–sab 6:30–18, chiuso domenica e lunedì', mappa: "L'enfariné Munster" },
+  { luogo: 'munster', tipo: 'pranzo', nome: 'Le Fournil du Marché', costo: '€',
+    testo: 'L’alternativa quando le altre sono chiuse: aperto anche lunedì e domenica mattina.',
+    dove: '32 Rue de la République. Dalle 6 alle 19 (mer 13:30, sab 17:30, dom 7–12)', mappa: 'Le Fournil du Marché Munster' },
+  { luogo: 'munster', tipo: 'info', nome: 'Arrivare: treno da Colmar', costo: 'Circa 4–5 €',
+    testo: 'Trenino locale, una ventina di minuti, con corse frequenti nell’arco della giornata.', link: 'https://www.ter.sncf.com/grand-est' },
+  { luogo: 'munster', tipo: 'curiosita', nome: 'Un nome da monaci',
+    testo: 'Munster viene dal latino monasterium. I benedettini arrivarono intorno al 660.' },
+
+  /* --------------------------- 5c. RIQUEWIHR --------------------------- */
+  { luogo: 'riquewihr', tipo: 'vedere', nome: 'Il borgo e i suoi cortili', costo: 'Gratis',
+    testo: 'Rue du Général de Gaulle, insegne in ferro battuto, case a graticcio. Il bello è nelle corti laterali.', mappa: 'Rue du Général de Gaulle Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'vedere', nome: 'Passeggiata tra le vigne', costo: 'Gratis',
+    testo: 'I filari iniziano appena fuori dalle mura. Salite verso lo Schoenenbourg per avere il borgo ai piedi.', mappa: 'Schoenenbourg Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'vedere', nome: 'Torre del Dolder', costo: '3 €',
+    testo: 'Torre di guardia del 1291, alta 25 metri, con piccolo museo e vista sui tetti.',
+    dove: 'Biglietto con la Torre dei Ladri: 7 €. Verificate l’apertura stagionale', mappa: 'Musée du Dolder Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'pranzo', nome: 'Kouglopf & Cie', costo: '€',
+    testo: 'Panetteria del borgo: baguette, croissant e dolci alsaziani, spesso ancora caldi.',
+    dove: '17 Rue de la Couronne. 7–18, chiuso venerdì', mappa: 'Kouglopf & Cie Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'pranzo', nome: 'Picnic in vista del borgo', costo: '€',
+    testo: 'Qui i ristoranti hanno prezzi turistici. Fate la spesa a Colmar prima di partire e mangiate lungo i sentieri tra le vigne, portando via i rifiuti.' },
+  { luogo: 'riquewihr', tipo: 'pranzo', nome: 'Au Tire-Bouchon', costo: '€€',
+    testo: 'Se volete sedervi una volta sola: cucina alsaziana nella casa azzurra più fotografata. Una choucroute è abbondante.',
+    dove: '29 Rue du Général de Gaulle. Tutti i giorni 11:45–14:30. +33 3 89 47 91 61', mappa: 'Au Tire Bouchon Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'info', nome: 'Arrivare: bus 68R016 da Colmar', costo: 'Circa 3–4 €',
+    testo: 'Una ventina di minuti, ma le corse sono poche e diminuiscono nei festivi: segnatevi subito quella di ritorno.', link: 'https://www.fluo.eu' },
+  { luogo: 'riquewihr', tipo: 'curiosita', nome: 'Muri da ladri',
+    testo: 'La Torre dei Ladri era la prigione: le pareti sono spesse da 2 a 5 metri e si vede ancora la botola della segreta.' },
+
+  /* --------------------------- 5d. STRASBURGO -------------------------- */
+  { luogo: 'strasburgo', tipo: 'vedere', nome: 'Cattedrale di Notre-Dame', costo: 'Gratis',
+    testo: 'Facciata di arenaria rosa e una sola guglia di 142 metri. Dentro, vetrate medievali e orologio astronomico.',
+    dove: 'Di solito 8:30–11:15 e 12:45–17:45, domenica dalle 14', mappa: 'Cathédrale Notre-Dame de Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'vedere', nome: 'Barrage Vauban', costo: 'Gratis',
+    testo: 'La terrazza sulla diga del Seicento ha la vista più bella su Petite France e Ponts Couverts.',
+    dove: 'Orari che cambiano con la stagione', mappa: 'Barrage Vauban Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'vedere', nome: 'Petite France', costo: 'Gratis',
+    testo: 'Canali, chiuse e case dei conciatori. Meglio presto al mattino o dopo cena.', mappa: 'Petite France Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'vedere', nome: 'Piattaforma della cattedrale', costo: '10 €, ridotto 6 €',
+    testo: '330 gradini fino a 66 metri, con vista su tetti, Vosgi e Foresta Nera.', mappa: 'Plateforme de la cathédrale de Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'pranzo', nome: 'Flam’s', costo: '€',
+    testo: 'Tarte flambée a poco prezzo a due passi dalla cattedrale, frequentato da studenti da anni.',
+    dove: '29 Rue des Frères. Tutti i giorni 11:30–23. +33 3 88 36 36 90', mappa: "Flam's Rue des Frères Strasbourg" },
+  { luogo: 'strasburgo', tipo: 'pranzo', nome: 'Binchstub Gayot', costo: '€',
+    testo: 'Tarte flambée più curate, atmosfera giovane, anche la sera tardi.',
+    dove: '6 Rue du Tonnelet Rouge. 12–14:30 (fine settimana più a lungo) e dalle 18. +33 3 88 13 47 73', mappa: 'Binchstub Gayot Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'pranzo', nome: 'Le Grand Tigre', costo: '€€',
+    testo: 'Grande birreria con cucina senza pause: comoda per un gruppo.',
+    dove: 'Impasse des Jardiniers. Tutti i giorni dalle 11:30. +33 3 90 23 21 58', mappa: 'Le Grand Tigre Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'info', nome: 'Musei: come pagare meno', costo: '9 €, studenti 5 €',
+    testo: 'Ridotto per studenti sotto i 25 anni, con tessera. La prima domenica del mese i musei della città sono gratis per tutti.', link: 'https://www.musees.strasbourg.eu' },
+  { luogo: 'strasburgo', tipo: 'info', nome: 'In auto: parcheggi P+R', costo: '4,20 € al giorno',
+    testo: 'Il biglietto comprende la sosta e i tram illimitati per tutti i passeggeri dell’auto, fino a sette.', mappa: 'P+R Elsau Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'curiosita', nome: 'Apostoli alle 12:30',
+    testo: 'Ogni giorno gli apostoli sfilano sull’orologio astronomico e un gallo canta. Serve un biglietto a parte, di pochi euro.' },
+
+  /* ----------------------------- 5e. COLMAR ---------------------------- */
+  { luogo: 'colmar', tipo: 'vedere', nome: 'Petite Venise', costo: 'Gratis',
+    testo: 'Case colorate lungo la Lauch. La foto classica si fa dal ponte di Rue de Turenne.', mappa: 'Petite Venise Colmar' },
+  { luogo: 'colmar', tipo: 'vedere', nome: 'Giro delle case antiche', costo: 'Gratis',
+    testo: 'Maison Pfister (1537), Koïfhus (1480) e Maison des Têtes (1609): tutte belle da fuori, in venti minuti a piedi.', mappa: 'Maison Pfister Colmar' },
+  { luogo: 'colmar', tipo: 'vedere', nome: 'Museo Unterlinden', costo: '14 €, giovani 9 €',
+    testo: 'Se pagate un solo museo, scegliete questo: c’è l’Altare di Issenheim. Portate la tessera studente e chiedete se vi spetta la tariffa giovani.',
+    dove: '9–18, chiuso martedì, 1/1, 1/5, 1/11 e 25/12', mappa: 'Musée Unterlinden Colmar' },
+  { luogo: 'colmar', tipo: 'pranzo', nome: 'Mercato coperto', costo: '€',
+    testo: 'Formaggi, salumi e pane per comporre il pranzo e mangiarlo lungo il canale. La panetteria L’Enfariné è all’interno.',
+    dove: '13 Rue des Écoles. La panetteria: mar–sab dalle 8, chiusa domenica e lunedì', mappa: 'Marché couvert Colmar' },
+  { luogo: 'colmar', tipo: 'pranzo', nome: 'Winstub Factory', costo: '€€',
+    testo: 'Porzioni grandi e prezzi buoni per il centro. Cucina senza pause.',
+    dove: '42 Grand Rue. Tutti i giorni 11:30–21:30. +33 3 89 24 39 73', mappa: 'Winstub Factory Colmar' },
+  { luogo: 'colmar', tipo: 'pranzo', nome: 'Schwendi', costo: '€€',
+    testo: 'Birreria con piatti alsaziani sulla piazza della vecchia dogana. Utile se si fa tardi.',
+    dove: '23–25 Grand Rue. Tutti i giorni 11:30–21:30. +33 3 89 23 66 26', mappa: 'Schwendi Colmar' },
+  { luogo: 'colmar', tipo: 'info', nome: 'Dormire: ostello di Colmar',
+    testo: 'Semplice ed economico. La reception chiude a metà giornata: controllate l’orario di arrivo.',
+    dove: '2 Rue Pasteur. Reception 7–10 e 17–23 (domenica dalle 18). +33 3 89 80 57 39', mappa: 'Auberge de Jeunesse Colmar' },
+  { luogo: 'colmar', tipo: 'info', nome: 'Treno per Strasburgo', costo: 'Circa 14 €',
+    testo: 'Poco più di mezz’ora, con partenze frequenti. Con la Carta Fluo Jeune si paga metà.', link: 'https://www.ter.sncf.com/grand-est' },
+  { luogo: 'colmar', tipo: 'curiosita', nome: 'Quante sono le teste?',
+    testo: 'La Maison des Têtes è coperta di volti grotteschi: c’è chi ne conta 106 e chi 111. Provateci voi.', mappa: 'Maison des Têtes Colmar' },
+
+  /* ---------------- 5f. INFORMAZIONI PER TUTTO IL VIAGGIO --------------- */
+  { luogo: 'generale', tipo: 'info', nome: 'Carta Fluo Jeune', costo: '10 € per un anno',
+    testo: 'Sotto i 26 anni dimezza i treni regionali in Alsazia, tutti i giorni. Nei fine settimana e nei festivi lo sconto vale anche per un accompagnatore.',
+    link: 'https://www.ter.sncf.com/grand-est/tarifs-cartes/cartes-reduction/carte-fluo' },
+  { luogo: 'generale', tipo: 'info', nome: 'Pass Groupe Week-end', costo: '40 € in tutto',
+    testo: 'Da due a cinque persone, treni regionali illimitati per un giorno nel fine settimana o nei festivi. In cinque sono 8 € a testa.', link: 'https://www.ter.sncf.com/grand-est' },
+  { luogo: 'generale', tipo: 'info', nome: 'D’estate: Pass Jeune Grenzenlos', costo: '29 € al mese',
+    testo: 'A luglio e agosto 2026, sotto i 28 anni, treni illimitati in Grand Est e anche in Svizzera. Verificate se torna nel 2027 e se è aperto a chi non risiede nella regione.',
+    link: 'https://www.ter.sncf.com/grand-est/tarifs-cartes/bons-plans/pass-jeune' },
+  { luogo: 'generale', tipo: 'info', nome: 'Da Lucerna a Colmar',
+    testo: 'In treno si cambia a Basilea: poco più di due ore. Cercate per tempo i biglietti scontati sul sito delle ferrovie svizzere. Il pullman costa meno ma impiega molto di più.', link: 'https://www.sbb.ch/it' },
+  { luogo: 'generale', tipo: 'info', nome: 'In auto: vignetta svizzera', costo: '40 franchi',
+    testo: 'Obbligatoria in autostrada e solo annuale: dividetela nel gruppo. Quella 2027 vale fino al 31 gennaio 2028. Senza, la multa è di 200 franchi.', link: 'https://e-vignette.ch' },
+  { luogo: 'generale', tipo: 'info', nome: 'Il pranzo costa meno della cena',
+    testo: 'Cercate il menu du jour, il menu fisso di mezzogiorno, e chiedete une carafe d’eau: l’acqua del rubinetto è gratis. Molte cucine chiudono tra le 13:30 e le 14:30.' },
+  { luogo: 'generale', tipo: 'info', nome: 'Emergenze: 112',
+    testo: 'Vale sia in Svizzera sia in Francia. Portate la tessera sanitaria europea e controllate il roaming: la Svizzera è fuori dall’Unione e spesso si paga a parte.' },
+];
+
+/* =============================================================================
+  SEZIONE 6 - L'ITINERARIO
+  Un blocco { } per ogni giorno. Dentro "passi" ogni riga è:
+      ['Titolo del passo', 'Spiegazione'],
+============================================================================= */
+const ITINERARIO = [
+  { giorno: 'Giorno 1: Lucerna', sotto: 'La sera in treno fino a Colmar',
+    passi: [
+      ['Kapellbrücke e città vecchia', 'Presto, prima dei gruppi. Tutto gratis e a piedi.'],
+      ['Leone e mura della Musegg', 'Le torri aprono solo da aprile a inizio novembre.'],
+      ['Pranzo da asporto', 'Twiny Station o Coop, poi in riva al lago.'],
+      ['Treno per Colmar', 'Cambio a Basilea, poco più di due ore. Avvisate l’ostello se arrivate tardi.'],
+    ] },
+  { giorno: 'Giorno 2: Riquewihr e Strasburgo', sotto: 'Bus al mattino, treno al pomeriggio',
+    passi: [
+      ['Bus per Riquewihr', 'Fate la spesa a Colmar e controllate subito l’orario di ritorno.'],
+      ['Borgo, vigne e picnic', 'La vista dai filari è gratis.'],
+      ['Treno per Strasburgo', 'Da Colmar, poco più di mezz’ora.'],
+      ['Cattedrale, Petite France, Barrage Vauban', 'Tutto gratis. Si gira a piedi.'],
+      ['Tarte flambée e ritorno a Colmar', 'Controllate l’ultimo treno della sera.'],
+    ] },
+  { giorno: 'Giorno 3: Munster e Colmar', sotto: 'Mattina in valle, pomeriggio in città',
+    passi: [
+      ['Treno per Munster', 'Una ventina di minuti. Cicogne e abbazia.'],
+      ['Pranzo in panetteria', 'Attenzione: domenica e lunedì molte sono chiuse.'],
+      ['Colmar a piedi', 'Petite Venise e giro delle case antiche.'],
+      ['Museo Unterlinden, se resta budget', 'Chiuso il martedì, ultimo ingresso 17:30.'],
+    ] },
+];
+
+/* =============================================================================
+  SEZIONE 7 - GLI SPARTITI DEL SITO
+  Per aggiungerne uno per tutti:
+    1. su GitHub premi "Add file" > "Upload files" e carica il JPG o il PDF;
+    2. aggiungi qui sotto una riga con il nome ESATTO del file
+       (contano maiuscole e minuscole; meglio evitare spazi e accenti).
+  Il file si scarica da solo alla prossima visita e poi funziona offline.
+  Per sostituire uno spartito carica un file con un nome nuovo.
+
+  ATTENZIONE: quello che carichi qui è pubblico. Gli spartiti protetti da
+  diritto d'autore aggiungili dal telefono, con il pulsante del sito.
+============================================================================= */
+const SPARTITI = [
+  { titolo: 'Pentagrammi vuoti (esempio JPG)', file: 'esempio-pentagrammi.jpg' },
+  { titolo: 'Pentagrammi vuoti (esempio PDF)', file: 'esempio-pentagrammi.pdf' },
+];
+
+/* #############################################################################
+   DA QUI IN GIÙ C'È IL FUNZIONAMENTO: per cambiare i contenuti non serve toccarlo
+############################################################################# */
+
+/* =============================================================================
+  SEZIONE 8 - FUNZIONI DI BASE E MEMORIA DEL TELEFONO
+  Dove finiscono i dati:
+    localStorage  preferiti, filtri, tappe spuntate (dati piccoli)
+    Cache         pagina, lettore PDF, spartiti del sito (vedi anche sw.js)
+    IndexedDB     spartiti aggiunti dal telefono: sono troppo pesanti per
+                  localStorage, che si ferma a circa 5 MB
+============================================================================= */
+const $ = id => document.getElementById(id);
+const memoria = {
+  leggi(chiave, base) { try { return JSON.parse(localStorage.getItem('alsazia.' + chiave)) ?? base; } catch { return base; } },
+  salva(chiave, valore) { try { localStorage.setItem('alsazia.' + chiave, JSON.stringify(valore)); } catch { avvisa('Memoria del telefono non disponibile'); } },
+};
+const icona = nome => `<svg class="ic" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
+const pulito = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const semplice = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+let timerAvviso;
+function avvisa(testo) {
+  $('avviso').textContent = testo; $('avviso').classList.add('su');
+  clearTimeout(timerAvviso); timerAvviso = setTimeout(() => $('avviso').classList.remove('su'), 4500);
+}
+
+/* =============================================================================
+  SEZIONE 9 - NAVIGAZIONE TRA LE SCHERMATE
+============================================================================= */
+const VISTE = ['esplora', 'itinerario', 'preferiti', 'spartiti'];
+function mostraVista() {
+  const vista = VISTE.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'esplora';
+  VISTE.forEach(v => { $('v-' + v).hidden = v !== vista; });
+  document.querySelectorAll('.basso a').forEach(a => a.hash === '#' + vista ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (vista === 'preferiti') disegnaPreferiti();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', mostraVista);
+
+/* =============================================================================
+  SEZIONE 10 - ESPLORA: FILTRI, RICERCA, PREFERITI
+============================================================================= */
+const TIPI = {
+  vedere:    { nome: 'Cosa vedere',    icona: 'vedere' },
+  pranzo:    { nome: 'Dove pranzare',  icona: 'pranzo' },
+  info:      { nome: 'Informazioni',   icona: 'info' },
+  curiosita: { nome: 'Curiosità',      icona: 'idea' },
+};
+const filtri = { luogo: 'tutti', tipo: 'tutti', gratis: false, ...memoria.leggi('filtri', {}) };
+let preferiti = memoria.leggi('preferiti', []);
+const codice = s => s.luogo + '/' + s.nome;
+
+function scheda(s) {
+  const luogo = LUOGHI.find(l => l.id === s.luogo) || { nome: s.luogo, colore: '#4f5b7a' };
+  const tipo = TIPI[s.tipo] || TIPI.info;
+  return `<article class="scheda" style="--c:${luogo.colore}">
+    <span class="tondo">${icona(tipo.icona)}</span>
+    <div><h3>${pulito(s.nome)}</h3><span class="tipo">${pulito(luogo.nome)} · ${tipo.nome}</span></div>
+    <button class="tondino" data-preferito="${pulito(codice(s))}" aria-pressed="${preferiti.includes(codice(s))}" aria-label="Preferito: ${pulito(s.nome)}">${icona('cuore')}</button>
+    <div class="corpo">${s.costo ? `<span class="costo">${pulito(s.costo)}</span>` : ''}<p>${pulito(s.testo)}</p>${s.dove ? `<small>${pulito(s.dove)}</small>` : ''}
+    ${s.mappa ? `<a class="testuale" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mappa)}">Apri la mappa</a>` : ''}
+    ${s.link ? `<a class="testuale" target="_blank" rel="noopener" href="${pulito(s.link)}">Vai al sito</a>` : ''}</div></article>`;
+}
+function disegnaFiltri() {
+  const chip = (gruppo, valore, nome, attivo) => `<button class="chip" data-gruppo="${gruppo}" data-valore="${valore}" aria-pressed="${attivo}">${nome}</button>`;
+  $('filtroLuogo').innerHTML = [{ id: 'tutti', nome: 'Tutti' }, ...LUOGHI].map(l => chip('luogo', l.id, l.nome, filtri.luogo === l.id)).join('');
+  $('filtroTipo').innerHTML = chip('tipo', 'tutti', 'Tutto', filtri.tipo === 'tutti') + Object.entries(TIPI).map(([k, t]) => chip('tipo', k, t.nome, filtri.tipo === k)).join('') + chip('gratis', '', 'Solo gratis', filtri.gratis);
+}
+function disegnaLista() {
+  const parole = semplice($('cerca').value).split(/\s+/).filter(Boolean);
+  const trovate = SCHEDE.filter(s => (filtri.luogo === 'tutti' || s.luogo === filtri.luogo) && (filtri.tipo === 'tutti' || s.tipo === filtri.tipo)
+    && (!filtri.gratis || s.costo === 'Gratis') && parole.every(p => semplice([s.nome, s.testo, s.luogo, s.dove || ''].join(' ')).includes(p)));
+  $('conto').textContent = trovate.length === 1 ? '1 scheda' : trovate.length + ' schede';
+  $('lista').innerHTML = trovate.map(scheda).join('') || '<p class="vuoto">Nessun risultato: togli un filtro o cambia ricerca.</p>';
+}
+function disegnaPreferiti() {
+  $('listaPreferiti').innerHTML = SCHEDE.filter(s => preferiti.includes(codice(s))).map(scheda).join('') || '<p class="vuoto">Ancora niente. Tocca il cuore su una scheda per ritrovarla qui.</p>';
+}
+document.addEventListener('click', e => {
+  const chip = e.target.closest('[data-gruppo]'), cuore = e.target.closest('[data-preferito]');
+  if (chip) {
+    const g = chip.dataset.gruppo;
+    filtri[g] = g === 'gratis' ? !filtri.gratis : chip.dataset.valore;
+    memoria.salva('filtri', filtri);
+    document.querySelectorAll(`[data-gruppo=${g}]`).forEach(c => c.setAttribute('aria-pressed', g === 'gratis' ? filtri.gratis : c.dataset.valore === filtri[g]));
+    disegnaLista();
+  }
+  if (cuore) {
+    const c = cuore.dataset.preferito;
+    preferiti = preferiti.includes(c) ? preferiti.filter(x => x !== c) : [...preferiti, c];
+    memoria.salva('preferiti', preferiti);
+    document.querySelectorAll('[data-preferito]').forEach(b => b.setAttribute('aria-pressed', preferiti.includes(b.dataset.preferito)));
+    if (!$('v-preferiti').hidden) disegnaPreferiti();
+  }
+});
+$('cerca').addEventListener('input', disegnaLista);
+
+/* =============================================================================
+  SEZIONE 11 - ITINERARIO
+============================================================================= */
+let fatti = memoria.leggi('fatti', []);
+$('giorni').innerHTML = ITINERARIO.map(g => `<section class="giorno"><h3>${pulito(g.giorno)}</h3><p>${pulito(g.sotto)}</p>${g.passi.map(([t, d]) => {
+  const c = pulito(g.giorno + '/' + t);
+  return `<label class="passo"><input type="checkbox" data-passo="${c}"${fatti.includes(g.giorno + '/' + t) ? ' checked' : ''}><span><b>${pulito(t)}</b>${pulito(d)}</span></label>`;
+}).join('')}</section>`).join('');
+$('giorni').addEventListener('change', () => {
+  fatti = [...document.querySelectorAll('[data-passo]:checked')].map(i => i.dataset.passo);
+  memoria.salva('fatti', fatti);
+});
+
+/* =============================================================================
+  SEZIONE 12 - SPARTITI
+  12a archivio sul telefono | 12b elenco | 12c importazione | 12d lettore
+============================================================================= */
+/* --- 12a. Archivio sul telefono (IndexedDB) --- */
+let archivio;
+function apriArchivio() {
+  return archivio ||= new Promise((ok, no) => {
+    const r = indexedDB.open('alsazia-spartiti', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('file', { keyPath: 'id', autoIncrement: true });
+    r.onsuccess = () => ok(r.result); r.onerror = () => { archivio = null; no(r.error); };
+  });
+}
+async function conArchivio(modo, azione) {
+  const db = await apriArchivio();
+  return new Promise((ok, no) => {
+    const t = db.transaction('file', modo), r = azione(t.objectStore('file'));
+    t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error);
+  });
+}
+
+/* --- 12b. Elenco --- */
+const ePdf = nome => /\.pdf$/i.test(nome);
+let personali = [];
+async function disegnaSpartiti() {
+  try {
+    /* si leggono solo nomi e chiavi, non i file interi, per non occupare memoria */
+    const db = await apriArchivio();
+    personali = await new Promise((ok, no) => {
+      const l = [], r = db.transaction('file').objectStore('file').openCursor();
+      r.onsuccess = () => { const c = r.result; if (!c) return ok(l); l.push({ id: c.value.id, nome: c.value.nome, peso: c.value.dati.byteLength }); c.continue(); };
+      r.onerror = () => no(r.error);
+    });
+  } catch { personali = []; }
+  const voce = (titolo, sotto, attr, cestino) => `<div class="riga${cestino ? '' : ' fissa'}"><button class="apri" ${attr}>${icona('nota')}<span>${pulito(titolo)}<small>${pulito(sotto)}</small></span></button>${cestino}</div>`;
+  $('listaSpartiti').innerHTML =
+    personali.map(p => voce(p.nome.replace(/\.[^.]+$/, ''), `${ePdf(p.nome) ? 'PDF' : 'Immagine'}, ${(p.peso / 1048576).toFixed(1).replace('.', ',')} MB, su questo telefono`, `data-personale="${p.id}"`,
+      `<button class="tondino" data-elimina="${p.id}" aria-label="Elimina ${pulito(p.nome)}">${icona('cestino')}</button>`)).join('') +
+    SPARTITI.map((s, i) => voce(s.titolo, `${ePdf(s.file) ? 'PDF' : 'Immagine'}, incluso nel sito`, `data-sito="${i}"`, '')).join('');
+}
+
+/* --- 12c. Importazione ed eliminazione --- */
+$('aggiungi').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const scelti = [...$('file').files]; let salvati = 0;
+  for (const f of scelti) {
+    if (!/\.(jpe?g|png|pdf)$/i.test(f.name) && !/^(image\/(jpeg|png)|application\/pdf)$/.test(f.type)) { avvisa(f.name + ': formato non supportato, servono JPG o PDF'); continue; }
+    try {
+      const dati = await f.arrayBuffer();
+      const nome = f.type === 'application/pdf' && !ePdf(f.name) ? f.name + '.pdf' : f.name;
+      await conArchivio('readwrite', a => a.add({ nome, dati })); salvati++;
+    } catch { avvisa(f.name + ': non salvato, forse lo spazio sul telefono è finito'); }
+  }
+  $('file').value = '';
+  if (salvati) { avvisa(salvati === 1 ? 'Spartito salvato, disponibile offline' : salvati + ' spartiti salvati, disponibili offline'); navigator.storage?.persist?.(); }
+  disegnaSpartiti();
+};
+$('listaSpartiti').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.elimina) {
+    const p = personali.find(x => x.id === +b.dataset.elimina);
+    if (confirm(`Eliminare "${p.nome}" da questo telefono?`)) { await conArchivio('readwrite', a => a.delete(p.id)); disegnaSpartiti(); }
+  } else if (b.dataset.personale) {
+    const p = personali.find(x => x.id === +b.dataset.personale);
+    apriLettore(p.nome, async () => (await conArchivio('readonly', a => a.get(p.id))).dati);
+  } else if (b.dataset.sito) {
+    const s = SPARTITI[+b.dataset.sito];
+    apriLettore(s.file, async () => {
+      const r = await fetch(s.file); if (!r.ok) throw new Error('mancante');
+      return r.arrayBuffer();
+    }, s.titolo);
+  }
+};
+
+/* --- 12d. Lettore: immagini e PDF, zoom, schermo sempre acceso --- */
+let zoom = 1, giro = 0, documento = null, occhio = null, urlImmagine = null, luce = null;
+function caricaPdfJs() {
+  return window.pdfjsLib ? Promise.resolve() : new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'pdf.min.js';
+    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js'; ok(); };
+    s.onerror = () => { s.remove(); no(new Error('lettore')); }; document.head.append(s);
+  });
+}
+async function accendiLuce() { try { luce = await navigator.wakeLock?.request('screen'); } catch { /* non supportato: pazienza */ } }
+async function apriLettore(nome, leggi, titolo = nome.replace(/\.[^.]+$/, '')) {
+  const mio = ++giro;
+  zoom = 1; $('pagine').style.width = '100%'; $('pagine').innerHTML = '<p class="vuoto" style="color:#fff">Apro lo spartito…</p>';
+  $('titoloSpartito').textContent = titolo; $('lettore').showModal(); accendiLuce();
+  try {
+    const dati = await leggi(); if (mio !== giro) return;
+    if (ePdf(nome)) await mostraPdf(dati, mio);
+    else {
+      urlImmagine = URL.createObjectURL(new Blob([dati], { type: /\.png$/i.test(nome) ? 'image/png' : 'image/jpeg' }));
+      const img = new Image(); img.alt = titolo; img.src = urlImmagine; await img.decode();
+      if (mio === giro) $('pagine').replaceChildren(img);
+    }
+  } catch {
+    if (mio === giro) $('pagine').innerHTML = '<p class="vuoto" style="color:#fff">Non riesco ad aprirlo. Se è uno spartito del sito, apri la pagina una volta con internet; altrimenti il file potrebbe essere danneggiato o protetto.</p>';
+  }
+}
+async function mostraPdf(dati, mio) {
+  await caricaPdfJs();
+  const doc = await pdfjsLib.getDocument({ data: new Uint8Array(dati), isEvalSupported: false }).promise;
+  if (mio !== giro) { doc.destroy(); return; }
+  documento = doc;
+  /* si disegnano solo le pagine vicine a quella visibile: i PDF lunghi restano leggeri */
+  occhio = new IntersectionObserver(voci => voci.forEach(v => {
+    v.target.vicina = v.isIntersecting;
+    if (v.isIntersecting) disegnaPagina(v.target); else { v.target.lavoro?.cancel(); v.target.replaceChildren(); }
+  }), { root: $('foglio'), rootMargin: '100% 0px' });
+  const fogli = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const p = await doc.getPage(n); if (mio !== giro) return;
+    const d = document.createElement('div'), v = p.getViewport({ scale: 1 });
+    d.className = 'pagina'; d.style.aspectRatio = v.width + '/' + v.height; d.foglio = p; fogli.push(d);
+  }
+  $('pagine').replaceChildren(...fogli); fogli.forEach(d => occhio.observe(d));
+}
+async function disegnaPagina(d) {
+  d.lavoro?.cancel();
+  const base = d.foglio.getViewport({ scale: 1 });
+  let scala = d.clientWidth / base.width * Math.min(devicePixelRatio || 1, 3);
+  scala = Math.min(scala, Math.sqrt(12e6 / (base.width * base.height)));   /* limite di memoria degli iPhone */
+  const v = d.foglio.getViewport({ scale: scala }), tela = document.createElement('canvas');
+  tela.width = Math.floor(v.width); tela.height = Math.floor(v.height);
+  const lavoro = d.lavoro = d.foglio.render({ canvasContext: tela.getContext('2d'), viewport: v });
+  try { await lavoro.promise; if (d.vicina && d.lavoro === lavoro) d.replaceChildren(tela); } catch { /* disegno annullato */ }
+}
+let attesaZoom;
+function cambiaZoom(fattore) {
+  const f = $('foglio'), y = f.scrollTop / f.scrollHeight;
+  zoom = Math.min(4, Math.max(.5, zoom * fattore)); $('pagine').style.width = zoom * 100 + '%';
+  f.scrollTop = y * f.scrollHeight; ridisegna();
+}
+function ridisegna() { clearTimeout(attesaZoom); attesaZoom = setTimeout(() => document.querySelectorAll('.pagina').forEach(d => d.vicina && disegnaPagina(d)), 250); }
+$('ingrandisci').onclick = () => cambiaZoom(1.25);
+$('rimpicciolisci').onclick = () => cambiaZoom(.8);
+$('chiudi').onclick = () => $('lettore').close();
+$('lettore').addEventListener('close', () => {
+  giro++; occhio?.disconnect(); occhio = null; documento?.destroy(); documento = null;
+  if (urlImmagine) URL.revokeObjectURL(urlImmagine); urlImmagine = null;
+  $('pagine').replaceChildren(); luce?.release().catch(() => {}); luce = null;
+});
+addEventListener('resize', () => { if ($('lettore').open) ridisegna(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('lettore').open) accendiLuce(); });
+
+/* =============================================================================
+  SEZIONE 13 - USO OFFLINE E INSTALLAZIONE
+  Alla prima visita sw.js scarica pagina, icone e lettore PDF nella cache;
+  poi questa parte scarica gli spartiti della sezione 7.
+============================================================================= */
+let messaggioStato = 'Sto scaricando il sito: resta collegato ancora un momento.', installa = null;
+function stato(testo, spiegazione, pronto) {
+  $('statoTesto').textContent = testo; messaggioStato = spiegazione;
+  $('stato').querySelector('use').setAttribute('href', pronto ? '#i-offline' : '#i-scarica');
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installa = e; });
+$('stato').onclick = async () => {
+  if (installa) { const i = installa; installa = null; i.prompt(); } else avvisa(messaggioStato);
+};
+async function preparaOffline() {
+  if (!('serviceWorker' in navigator) || !window.caches) return stato('Online', 'Qui l’uso offline non è disponibile: apri il sito dal suo indirizzo https, non in una finestra privata.', false);
+  try {
+    await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const cache = await caches.open('alsazia-spartiti'), voluti = SPARTITI.map(s => new URL(s.file, location.href).href), mancanti = [];
+    for (const u of voluti) if (!(await cache.match(u))) { try { await cache.add(u); } catch { mancanti.push(decodeURIComponent(u.split('/').pop())); } }
+    /* toglie dalla cache gli spartiti cancellati dalla sezione 7 */
+    for (const r of await cache.keys()) if (!voluti.includes(r.url)) await cache.delete(r);
+    if (mancanti.length) return stato('Incompleto', 'Non scaricati: ' + mancanti.join(', ') + '. Controlla la rete o il nome del file.', false);
+    stato('Offline', 'Tutto scaricato: il sito funziona anche senza rete. Su iPhone aggiungilo alla schermata Home da Condividi, altrimenti Safari può cancellare i dati dopo qualche giorno.', true);
+    if (!memoria.leggi('scaricato', false)) { memoria.salva('scaricato', true); avvisa('Sito scaricato: ora funziona anche senza rete'); }
+  } catch { stato('Riprova', 'Download non riuscito: controlla la rete e ricarica la pagina.', false); }
+}
+
+/* --- Avvio --- */
+disegnaFiltri(); disegnaLista(); disegnaSpartiti(); mostraVista(); preparaOffline();
+</script>
+</body>
+</html>
