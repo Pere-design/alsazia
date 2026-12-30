@@ -39,6 +39,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Alsazia low cost</title>
 <meta name="description" content="Tre giorni tra Lucerna, Munster, Riquewihr, Strasburgo e Colmar spendendo poco.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#006a6a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -135,6 +136,9 @@ button:active,.testuale:active{opacity:.7}
 .giorno .passo:first-of-type{margin-top:12px}
 .passo input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--primario)}
 .passo b{display:block}
+.passo time{display:inline-block;min-width:52px;color:var(--primario);font-weight:700}
+.note{padding-bottom:18px}
+.note textarea{width:100%;margin-top:12px;padding:12px;border:1px solid var(--bordo);border-radius:12px;background:var(--sfondo);color:var(--testo);font:inherit}
 .passo:has(:checked) b{text-decoration:line-through;color:var(--testo2)}
 
 /* --- 2g. SPARTITI E LETTORE A TUTTO SCHERMO --- */
@@ -213,9 +217,15 @@ button:active,.testuale:active{opacity:.7}
 
 <!-- Schermata ITINERARIO -->
 <section class="vista" id="v-itinerario" hidden>
-  <h2>Tre giorni, con i mezzi</h2>
-  <p class="nota">Due notti a Colmar e spostamenti in treno e bus. Spunta le tappe man mano: restano salvate sul telefono.</p>
+  <h2>3–5 gennaio 2027</h2>
+  <p class="nota">In pullman tra una città e l’altra, a piedi in centro. Gli orari sono indicativi: valgono le indicazioni degli accompagnatori.</p>
   <div id="giorni"></div>
+  <!-- Note private: si salvano solo nel telefono, mai su GitHub -->
+  <section class="giorno note">
+    <h3><label for="note">Note private</label></h3>
+    <p>Hotel, camera, ritrovo, numeri degli accompagnatori. Restano solo su questo telefono.</p>
+    <textarea id="note" rows="7" placeholder="Tocca qui per scrivere o incollare"></textarea>
+  </section>
 </section>
 
 <!-- Schermata PREFERITI -->
@@ -262,8 +272,8 @@ button:active,.testuale:active{opacity:.7}
 ============================================================================= */
 const LUOGHI = [
   { id: 'lucerna',    nome: 'Lucerna',       colore: '#a8331f' },
-  { id: 'munster',    nome: 'Munster',       colore: '#8a5a00' },
   { id: 'riquewihr',  nome: 'Riquewihr',     colore: '#2866a8' },
+  { id: 'munster',    nome: 'Munster',       colore: '#8a5a00' },
   { id: 'strasburgo', nome: 'Strasburgo',    colore: '#8d2f3c' },
   { id: 'colmar',     nome: 'Colmar',        colore: '#1d6b57' },
   { id: 'generale',   nome: 'Tutto il viaggio', colore: '#4f5b7a' },
@@ -286,174 +296,160 @@ const LUOGHI = [
 ============================================================================= */
 const SCHEDE = [
 
-  /* ---------------------------- 5a. LUCERNA ---------------------------- */
+  /* ---------------- 5a. LUCERNA (domenica 3, 9:15-11:45) ---------------- */
   { luogo: 'lucerna', tipo: 'vedere', nome: 'Kapellbrücke', costo: 'Gratis',
-    testo: 'Il ponte coperto del XIV secolo, lungo oltre 200 metri, con la torre ottagonale in mezzo al fiume. Di sera è illuminato.',
+    testo: 'Il ponte coperto del XIV secolo, lungo oltre 200 metri, con la torre ottagonale in mezzo al fiume. Con un’ora e mezza a disposizione, cominciate da qui.',
     dove: 'Sempre aperto', mappa: 'Kapellbrücke Luzern' },
+  { luogo: 'lucerna', tipo: 'vedere', nome: 'Città vecchia e lungofiume', costo: 'Gratis',
+    testo: 'Dal ponte bastano pochi passi per le piazze con le facciate dipinte. Di domenica i negozi sono chiusi, ma si passeggia meglio.', mappa: 'Weinmarkt Luzern' },
   { luogo: 'lucerna', tipo: 'vedere', nome: 'Monumento al Leone', costo: 'Gratis',
-    testo: 'Un leone morente di dieci metri scolpito nella roccia, in memoria delle guardie svizzere cadute a Parigi nel 1792.',
+    testo: 'Un leone morente di dieci metri scolpito nella roccia, in memoria delle guardie svizzere cadute a Parigi nel 1792. Un quarto d’ora a piedi dal ponte.',
     dove: 'Aperto tutto l’anno', mappa: 'Löwendenkmal Luzern' },
-  { luogo: 'lucerna', tipo: 'vedere', nome: 'Mura della Musegg', costo: 'Gratis',
-    testo: 'Nove torri medievali; quattro si possono salire. È la vista migliore sulla città senza pagare una funivia.',
-    dove: 'Dal 1º aprile al 1º novembre, 8–19', mappa: 'Museggmauer Luzern' },
-  { luogo: 'lucerna', tipo: 'pranzo', nome: 'Twiny Station', costo: '€',
-    testo: 'Panini caldi da asporto, abbondanti: quello con la cotoletta di pollo è il più lodato.',
-    dove: 'Rössligasse 13. Lun–ven 10–18:30, sab 10–17, chiuso domenica', mappa: 'Twiny Station Luzern' },
-  { luogo: 'lucerna', tipo: 'pranzo', nome: 'Coop Restaurant', costo: '€',
-    testo: 'Self-service al quarto piano del grande magazzino. Si paga in base al contenitore o al piatto.',
-    dove: 'Rössligasse 18/20. Lun–ven 9–19 (gio 20), sab 9–17, chiuso domenica', mappa: 'Coop Restaurant Luzern City' },
+  { luogo: 'lucerna', tipo: 'pranzo', nome: 'tibits in stazione', costo: '€€',
+    testo: 'Buffet vegetariano a peso: prendete poco e spendete poco. Va bene per colazione o per portar via qualcosa.',
+    dove: 'Primo piano della stazione. Domenica dalle 8', mappa: 'tibits Luzern' },
   { luogo: 'lucerna', tipo: 'pranzo', nome: 'Tenz Momo in stazione', costo: '€',
-    testo: 'Ravioli tibetani da mangiare al volo prima del treno. Aperto anche la domenica.',
-    dove: 'Zentralstrasse 1. Lun–ven 9–22, sab e dom 10–22', mappa: 'Tenz Momo Luzern Bahnhof' },
-  { luogo: 'lucerna', tipo: 'info', nome: 'Dormire: Backpackers Luzern',
-    testo: 'Ostello curato vicino al lago, a sud della stazione. Prenotate presto: a Lucerna i letti economici sono pochi.',
-    dove: 'Alpenquai 42. +41 41 511 82 41', mappa: 'Backpackers Luzern' },
-  { luogo: 'lucerna', tipo: 'info', nome: 'La tappa più cara',
-    testo: 'Si paga in franchi e i ristoranti costano più che in Francia. Pranzo da asporto, borraccia riempita alle fontane e cena una volta passato il confine.' },
+    testo: 'Ravioli tibetani da asporto, da mangiare prima di ripartire.',
+    dove: 'Zentralstrasse 1. Domenica dalle 10', mappa: 'Tenz Momo Luzern Bahnhof' },
+  { luogo: 'lucerna', tipo: 'info', nome: 'Spegnere i dati in Svizzera',
+    testo: 'La Svizzera è fuori dall’Unione europea: togliete la connessione dati prima del confine, all’andata e al ritorno, per non azzerare il credito. Questo sito funziona lo stesso.' },
+  { luogo: 'lucerna', tipo: 'info', nome: 'Pochi acquisti, in franchi',
+    testo: 'Qui non si usa l’euro e tutto costa di più. Per una sosta così breve conviene pagare con la carta o non comprare nulla.' },
   { luogo: 'lucerna', tipo: 'curiosita', nome: 'L’orologio che anticipa',
-    testo: 'L’orologio della Zytturm, del 1535, ha il privilegio di battere le ore un minuto prima di tutti gli altri in città.' },
+    testo: 'L’orologio della Zytturm, del 1535, ha il privilegio di battere le ore un minuto prima di tutti gli altri in città. In inverno le torri delle mura sono chiuse, ma si sente da sotto.' },
 
-  /* ---------------------------- 5b. MUNSTER ---------------------------- */
-  { luogo: 'munster', tipo: 'vedere', nome: 'Abbazia di San Gregorio', costo: 'Gratis',
-    testo: 'Resti del chiostro e palazzo abbaziale, da cui è nata la città.', mappa: 'Abbaye Saint-Grégoire Munster Haut-Rhin' },
-  { luogo: 'munster', tipo: 'vedere', nome: 'Le cicogne',
-    testo: 'I nidi si vedono sui tetti del centro; vicino c’è anche il recinto dedicato al loro ritorno in Alsazia.', mappa: 'Enclos aux Cigognes Munster Alsace' },
-  { luogo: 'munster', tipo: 'vedere', nome: 'Maison du Fromage, Gunsbach',
-    testo: 'Come nasce il formaggio munster: caseificio, stalla e assaggio, in circa un’ora. È a 3 km, una fermata di treno o una passeggiata.',
-    dove: 'Posti limitati, da prenotare. +33 3 89 77 90 00', mappa: 'La Maison du Fromage Gunsbach' },
-  { luogo: 'munster', tipo: 'pranzo', nome: 'Blé & Tradition', costo: '€',
-    testo: 'Panetteria artigianale: perfetta per farsi il pranzo al sacco.',
-    dove: '48 Grand Rue. Mar–ven 7–18, sab 7–17, chiuso domenica e lunedì', mappa: 'Blé & Tradition Munster' },
-  { luogo: 'munster', tipo: 'pranzo', nome: 'L’Enfariné', costo: '€',
-    testo: 'Panini, ottime quiche e dolci.',
-    dove: '16 Rue Saint-Grégoire. Mar–sab 6:30–18, chiuso domenica e lunedì', mappa: "L'enfariné Munster" },
-  { luogo: 'munster', tipo: 'pranzo', nome: 'Le Fournil du Marché', costo: '€',
-    testo: 'L’alternativa quando le altre sono chiuse: aperto anche lunedì e domenica mattina.',
-    dove: '32 Rue de la République. Dalle 6 alle 19 (mer 13:30, sab 17:30, dom 7–12)', mappa: 'Le Fournil du Marché Munster' },
-  { luogo: 'munster', tipo: 'info', nome: 'Arrivare: treno da Colmar', costo: 'Circa 4–5 €',
-    testo: 'Trenino locale, una ventina di minuti, con corse frequenti nell’arco della giornata.', link: 'https://www.ter.sncf.com/grand-est' },
-  { luogo: 'munster', tipo: 'curiosita', nome: 'Un nome da monaci',
-    testo: 'Munster viene dal latino monasterium. I benedettini arrivarono intorno al 660.' },
-
-  /* --------------------------- 5c. RIQUEWIHR --------------------------- */
+  /* -------------- 5b. RIQUEWIHR (domenica 3, 14:30-16:45) --------------- */
   { luogo: 'riquewihr', tipo: 'vedere', nome: 'Il borgo e i suoi cortili', costo: 'Gratis',
     testo: 'Rue du Général de Gaulle, insegne in ferro battuto, case a graticcio. Il bello è nelle corti laterali.', mappa: 'Rue du Général de Gaulle Riquewihr' },
-  { luogo: 'riquewihr', tipo: 'vedere', nome: 'Passeggiata tra le vigne', costo: 'Gratis',
-    testo: 'I filari iniziano appena fuori dalle mura. Salite verso lo Schoenenbourg per avere il borgo ai piedi.', mappa: 'Schoenenbourg Riquewihr' },
-  { luogo: 'riquewihr', tipo: 'vedere', nome: 'Torre del Dolder', costo: '3 €',
-    testo: 'Torre di guardia del 1291, alta 25 metri, con piccolo museo e vista sui tetti.',
-    dove: 'Biglietto con la Torre dei Ladri: 7 €. Verificate l’apertura stagionale', mappa: 'Musée du Dolder Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'vedere', nome: 'Prima le vigne, poi il borgo', costo: 'Gratis',
+    testo: 'I filari iniziano appena fuori dalle mura. A inizio gennaio fa buio verso le 17: andateci appena arrivati.', mappa: 'Schoenenbourg Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'vedere', nome: 'Torre del Dolder', costo: 'Gratis da fuori',
+    testo: 'Torre di guardia del 1291, alta 25 metri, in cima alla via principale. In inverno il museo può essere chiuso: contate di vederla da fuori.', mappa: 'Musée du Dolder Riquewihr' },
   { luogo: 'riquewihr', tipo: 'pranzo', nome: 'Kouglopf & Cie', costo: '€',
-    testo: 'Panetteria del borgo: baguette, croissant e dolci alsaziani, spesso ancora caldi.',
-    dove: '17 Rue de la Couronne. 7–18, chiuso venerdì', mappa: 'Kouglopf & Cie Riquewihr' },
-  { luogo: 'riquewihr', tipo: 'pranzo', nome: 'Picnic in vista del borgo', costo: '€',
-    testo: 'Qui i ristoranti hanno prezzi turistici. Fate la spesa a Colmar prima di partire e mangiate lungo i sentieri tra le vigne, portando via i rifiuti.' },
-  { luogo: 'riquewihr', tipo: 'pranzo', nome: 'Au Tire-Bouchon', costo: '€€',
-    testo: 'Se volete sedervi una volta sola: cucina alsaziana nella casa azzurra più fotografata. Una choucroute è abbondante.',
-    dove: '29 Rue du Général de Gaulle. Tutti i giorni 11:45–14:30. +33 3 89 47 91 61', mappa: 'Au Tire Bouchon Riquewihr' },
-  { luogo: 'riquewihr', tipo: 'info', nome: 'Arrivare: bus 68R016 da Colmar', costo: 'Circa 3–4 €',
-    testo: 'Una ventina di minuti, ma le corse sono poche e diminuiscono nei festivi: segnatevi subito quella di ritorno.', link: 'https://www.fluo.eu' },
+    testo: 'Panetteria del borgo, perfetta per la merenda: croissant, bretzel e dolci alsaziani.',
+    dove: '17 Rue de la Couronne. Domenica 7–18', mappa: 'Kouglopf & Cie Riquewihr' },
+  { luogo: 'riquewihr', tipo: 'info', nome: 'Natale è già finito',
+    testo: 'Il mercatino ha chiuso il 20 dicembre. Restano l’atmosfera del borgo e i negozi aperti la domenica.' },
   { luogo: 'riquewihr', tipo: 'curiosita', nome: 'Muri da ladri',
-    testo: 'La Torre dei Ladri era la prigione: le pareti sono spesse da 2 a 5 metri e si vede ancora la botola della segreta.' },
+    testo: 'La Torre dei Ladri era la prigione: le pareti sono spesse da 2 a 5 metri.' },
 
-  /* --------------------------- 5d. STRASBURGO -------------------------- */
+  /* -------------- 5c. MUNSTER (sere del 3 e del 4 gennaio) --------------- */
+  { luogo: 'munster', tipo: 'vedere', nome: 'Due passi in centro', costo: 'Gratis',
+    testo: 'Tra l’arrivo e la cena c’è tempo per la piazza del municipio e i resti dell’abbazia di San Gregorio.', mappa: 'Abbaye Saint-Grégoire Munster Haut-Rhin' },
+  { luogo: 'munster', tipo: 'vedere', nome: 'I nidi delle cicogne', costo: 'Gratis',
+    testo: 'Si vedono sui tetti del centro. Cercateli martedì con la luce, prima di partire per Colmar.', mappa: 'Munster Haut-Rhin' },
+  { luogo: 'munster', tipo: 'pranzo', nome: 'Blé & Tradition', costo: '€',
+    testo: 'Panetteria artigianale: martedì mattina potete comprare qui il pranzo da portare a Colmar. Domenica e lunedì è chiusa.',
+    dove: '48 Grand Rue. Martedì dalle 7', mappa: 'Blé & Tradition Munster' },
+  { luogo: 'munster', tipo: 'curiosita', nome: 'Un nome da monaci',
+    testo: 'Munster viene dal latino monasterium. I benedettini arrivarono intorno al 660, e dalla valle viene il formaggio che ne porta il nome.' },
+
+  /* ---------------- 5d. STRASBURGO (lunedì 4, 9:30-18:00) ---------------- */
+  { luogo: 'strasburgo', tipo: 'vedere', nome: 'Parlamento europeo', costo: 'Gratis',
+    testo: 'Visita guidata in inglese, già prenotata, con l’emiciclo dove si riuniscono i deputati.',
+    dove: 'Ingresso Louise Weiss, 1 Allée du Printemps. In caso di ritardo: +33 3 88 17 20 08', mappa: 'European Parliament Louise Weiss Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'info', nome: 'Per entrare al Parlamento',
+    testo: 'Serve la carta d’identità valida, in originale. Bisogna esserci 30 minuti prima della visita. I controlli sono come in aeroporto: lasciate gli zaini grandi e gli oggetti appuntiti sul pullman.' },
   { luogo: 'strasburgo', tipo: 'vedere', nome: 'Cattedrale di Notre-Dame', costo: 'Gratis',
-    testo: 'Facciata di arenaria rosa e una sola guglia di 142 metri. Dentro, vetrate medievali e orologio astronomico.',
-    dove: 'Di solito 8:30–11:15 e 12:45–17:45, domenica dalle 14', mappa: 'Cathédrale Notre-Dame de Strasbourg' },
-  { luogo: 'strasburgo', tipo: 'vedere', nome: 'Barrage Vauban', costo: 'Gratis',
-    testo: 'La terrazza sulla diga del Seicento ha la vista più bella su Petite France e Ponts Couverts.',
-    dove: 'Orari che cambiano con la stagione', mappa: 'Barrage Vauban Strasbourg' },
+    testo: 'Facciata di arenaria rosa e una sola guglia di 142 metri. Dentro, vetrate medievali e orologio astronomico. Alle 14:15 c’è la Messa del gruppo.',
+    dove: 'Lunedì di solito 8:30–11:15 e 12:45–17:45', mappa: 'Cathédrale Notre-Dame de Strasbourg' },
   { luogo: 'strasburgo', tipo: 'vedere', nome: 'Petite France', costo: 'Gratis',
-    testo: 'Canali, chiuse e case dei conciatori. Meglio presto al mattino o dopo cena.', mappa: 'Petite France Strasbourg' },
+    testo: 'Canali, chiuse e case dei conciatori, a un quarto d’ora a piedi dalla cattedrale.', mappa: 'Petite France Strasbourg' },
+  { luogo: 'strasburgo', tipo: 'vedere', nome: 'Barrage Vauban', costo: 'Gratis',
+    testo: 'La terrazza con la vista più bella sulla Petite France. In inverno chiude alle 16: dopo la Messa andateci subito.',
+    dove: 'Da novembre a febbraio 8:30–16', mappa: 'Barrage Vauban Strasbourg' },
   { luogo: 'strasburgo', tipo: 'vedere', nome: 'Piattaforma della cattedrale', costo: '10 €, ridotto 6 €',
-    testo: '330 gradini fino a 66 metri, con vista su tetti, Vosgi e Foresta Nera.', mappa: 'Plateforme de la cathédrale de Strasbourg' },
+    testo: '330 gradini fino a 66 metri, con vista su tetti, Vosgi e Foresta Nera. Salite prima del tramonto.',
+    dove: 'Orario di dicembre: 10–13 e 13:30–18. Da verificare sul posto', mappa: 'Plateforme de la cathédrale de Strasbourg' },
   { luogo: 'strasburgo', tipo: 'pranzo', nome: 'Flam’s', costo: '€',
-    testo: 'Tarte flambée a poco prezzo a due passi dalla cattedrale, frequentato da studenti da anni.',
-    dove: '29 Rue des Frères. Tutti i giorni 11:30–23. +33 3 88 36 36 90', mappa: "Flam's Rue des Frères Strasbourg" },
+    testo: 'Tarte flambée a poco prezzo a due passi dalla cattedrale: comodo per essere puntuali alla Messa.',
+    dove: '29 Rue des Frères. Lunedì dalle 11:30. +33 3 88 36 36 90', mappa: "Flam's Rue des Frères Strasbourg" },
   { luogo: 'strasburgo', tipo: 'pranzo', nome: 'Binchstub Gayot', costo: '€',
-    testo: 'Tarte flambée più curate, atmosfera giovane, anche la sera tardi.',
-    dove: '6 Rue du Tonnelet Rouge. 12–14:30 (fine settimana più a lungo) e dalle 18. +33 3 88 13 47 73', mappa: 'Binchstub Gayot Strasbourg' },
+    testo: 'Tarte flambée più curate, atmosfera giovane.',
+    dove: '6 Rue du Tonnelet Rouge. Lunedì 12–14:30. +33 3 88 13 47 73', mappa: 'Binchstub Gayot Strasbourg' },
   { luogo: 'strasburgo', tipo: 'pranzo', nome: 'Le Grand Tigre', costo: '€€',
-    testo: 'Grande birreria con cucina senza pause: comoda per un gruppo.',
-    dove: 'Impasse des Jardiniers. Tutti i giorni dalle 11:30. +33 3 90 23 21 58', mappa: 'Le Grand Tigre Strasbourg' },
-  { luogo: 'strasburgo', tipo: 'info', nome: 'Musei: come pagare meno', costo: '9 €, studenti 5 €',
-    testo: 'Ridotto per studenti sotto i 25 anni, con tessera. La prima domenica del mese i musei della città sono gratis per tutti.', link: 'https://www.musees.strasbourg.eu' },
-  { luogo: 'strasburgo', tipo: 'info', nome: 'In auto: parcheggi P+R', costo: '4,20 € al giorno',
-    testo: 'Il biglietto comprende la sosta e i tram illimitati per tutti i passeggeri dell’auto, fino a sette.', mappa: 'P+R Elsau Strasbourg' },
+    testo: 'Grande birreria con cucina senza pause: la più adatta a una tavolata.',
+    dove: 'Impasse des Jardiniers. Lunedì dalle 11:30. +33 3 90 23 21 58', mappa: 'Le Grand Tigre Strasbourg' },
   { luogo: 'strasburgo', tipo: 'curiosita', nome: 'Apostoli alle 12:30',
-    testo: 'Ogni giorno gli apostoli sfilano sull’orologio astronomico e un gallo canta. Serve un biglietto a parte, di pochi euro.' },
+    testo: 'Ogni giorno gli apostoli sfilano sull’orologio astronomico e un gallo canta. Serve un biglietto a parte, di pochi euro: ce la fate solo se la visita al Parlamento finisce presto.' },
 
-  /* ----------------------------- 5e. COLMAR ---------------------------- */
+  /* ----------------- 5e. COLMAR (martedì 5, dalle 9:30) ------------------ */
   { luogo: 'colmar', tipo: 'vedere', nome: 'Petite Venise', costo: 'Gratis',
-    testo: 'Case colorate lungo la Lauch. La foto classica si fa dal ponte di Rue de Turenne.', mappa: 'Petite Venise Colmar' },
+    testo: 'Case colorate lungo la Lauch. La foto classica si fa dal ponte di Rue de Turenne: al mattino c’è poca gente.', mappa: 'Petite Venise Colmar' },
+  { luogo: 'colmar', tipo: 'vedere', nome: 'Collegiata di San Martino', costo: 'Gratis',
+    testo: 'Grande chiesa gotica dal tetto di tegole colorate; per gli abitanti è “la cattedrale”. Alle 11:30 c’è la Messa del gruppo.',
+    dove: '18 Place de la Cathédrale. +33 3 89 41 27 20', mappa: 'Collégiale Saint-Martin Colmar' },
   { luogo: 'colmar', tipo: 'vedere', nome: 'Giro delle case antiche', costo: 'Gratis',
     testo: 'Maison Pfister (1537), Koïfhus (1480) e Maison des Têtes (1609): tutte belle da fuori, in venti minuti a piedi.', mappa: 'Maison Pfister Colmar' },
-  { luogo: 'colmar', tipo: 'vedere', nome: 'Museo Unterlinden', costo: '14 €, giovani 9 €',
-    testo: 'Se pagate un solo museo, scegliete questo: c’è l’Altare di Issenheim. Portate la tessera studente e chiedete se vi spetta la tariffa giovani.',
-    dove: '9–18, chiuso martedì, 1/1, 1/5, 1/11 e 25/12', mappa: 'Musée Unterlinden Colmar' },
+  { luogo: 'colmar', tipo: 'vedere', nome: 'La Madonna del roseto',
+    testo: 'Il capolavoro di Martin Schongauer, del 1473, è nella chiesa dei Domenicani, a pochi passi dalla collegiata.',
+    dove: 'Orari da verificare sul posto', mappa: 'Église des Dominicains Colmar' },
   { luogo: 'colmar', tipo: 'pranzo', nome: 'Mercato coperto', costo: '€',
-    testo: 'Formaggi, salumi e pane per comporre il pranzo e mangiarlo lungo il canale. La panetteria L’Enfariné è all’interno.',
-    dove: '13 Rue des Écoles. La panetteria: mar–sab dalle 8, chiusa domenica e lunedì', mappa: 'Marché couvert Colmar' },
+    testo: 'Formaggi, salumi e pane per comporre il pranzo e mangiarlo lungo il canale.',
+    dove: '13 Rue des Écoles. La panetteria interna: martedì 8–18', mappa: 'Marché couvert Colmar' },
   { luogo: 'colmar', tipo: 'pranzo', nome: 'Winstub Factory', costo: '€€',
-    testo: 'Porzioni grandi e prezzi buoni per il centro. Cucina senza pause.',
-    dove: '42 Grand Rue. Tutti i giorni 11:30–21:30. +33 3 89 24 39 73', mappa: 'Winstub Factory Colmar' },
+    testo: 'Porzioni grandi e prezzi buoni per il centro. Cucina senza pause, utile dopo la Messa.',
+    dove: '42 Grand Rue. Martedì dalle 11:30. +33 3 89 24 39 73', mappa: 'Winstub Factory Colmar' },
   { luogo: 'colmar', tipo: 'pranzo', nome: 'Schwendi', costo: '€€',
-    testo: 'Birreria con piatti alsaziani sulla piazza della vecchia dogana. Utile se si fa tardi.',
-    dove: '23–25 Grand Rue. Tutti i giorni 11:30–21:30. +33 3 89 23 66 26', mappa: 'Schwendi Colmar' },
-  { luogo: 'colmar', tipo: 'info', nome: 'Dormire: ostello di Colmar',
-    testo: 'Semplice ed economico. La reception chiude a metà giornata: controllate l’orario di arrivo.',
-    dove: '2 Rue Pasteur. Reception 7–10 e 17–23 (domenica dalle 18). +33 3 89 80 57 39', mappa: 'Auberge de Jeunesse Colmar' },
-  { luogo: 'colmar', tipo: 'info', nome: 'Treno per Strasburgo', costo: 'Circa 14 €',
-    testo: 'Poco più di mezz’ora, con partenze frequenti. Con la Carta Fluo Jeune si paga metà.', link: 'https://www.ter.sncf.com/grand-est' },
+    testo: 'Birreria con piatti alsaziani sulla piazza della vecchia dogana.',
+    dove: '23–25 Grand Rue. Martedì dalle 11:30. +33 3 89 23 66 26', mappa: 'Schwendi Colmar' },
+  { luogo: 'colmar', tipo: 'info', nome: 'Musei chiusi martedì 5',
+    testo: 'L’Unterlinden chiude ogni martedì e il Bartholdi resta chiuso per tutto gennaio. Anche le luminarie finiscono il 3 gennaio. Colmar si visita a piedi, all’aperto.' },
   { luogo: 'colmar', tipo: 'curiosita', nome: 'Quante sono le teste?',
     testo: 'La Maison des Têtes è coperta di volti grotteschi: c’è chi ne conta 106 e chi 111. Provateci voi.', mappa: 'Maison des Têtes Colmar' },
 
-  /* ---------------- 5f. INFORMAZIONI PER TUTTO IL VIAGGIO --------------- */
-  { luogo: 'generale', tipo: 'info', nome: 'Carta Fluo Jeune', costo: '10 € per un anno',
-    testo: 'Sotto i 26 anni dimezza i treni regionali in Alsazia, tutti i giorni. Nei fine settimana e nei festivi lo sconto vale anche per un accompagnatore.',
-    link: 'https://www.ter.sncf.com/grand-est/tarifs-cartes/cartes-reduction/carte-fluo' },
-  { luogo: 'generale', tipo: 'info', nome: 'Pass Groupe Week-end', costo: '40 € in tutto',
-    testo: 'Da due a cinque persone, treni regionali illimitati per un giorno nel fine settimana o nei festivi. In cinque sono 8 € a testa.', link: 'https://www.ter.sncf.com/grand-est' },
-  { luogo: 'generale', tipo: 'info', nome: 'D’estate: Pass Jeune Grenzenlos', costo: '29 € al mese',
-    testo: 'A luglio e agosto 2026, sotto i 28 anni, treni illimitati in Grand Est e anche in Svizzera. Verificate se torna nel 2027 e se è aperto a chi non risiede nella regione.',
-    link: 'https://www.ter.sncf.com/grand-est/tarifs-cartes/bons-plans/pass-jeune' },
-  { luogo: 'generale', tipo: 'info', nome: 'Da Lucerna a Colmar',
-    testo: 'In treno si cambia a Basilea: poco più di due ore. Cercate per tempo i biglietti scontati sul sito delle ferrovie svizzere. Il pullman costa meno ma impiega molto di più.', link: 'https://www.sbb.ch/it' },
-  { luogo: 'generale', tipo: 'info', nome: 'In auto: vignetta svizzera', costo: '40 franchi',
-    testo: 'Obbligatoria in autostrada e solo annuale: dividetela nel gruppo. Quella 2027 vale fino al 31 gennaio 2028. Senza, la multa è di 200 franchi.', link: 'https://e-vignette.ch' },
-  { luogo: 'generale', tipo: 'info', nome: 'Il pranzo costa meno della cena',
-    testo: 'Cercate il menu du jour, il menu fisso di mezzogiorno, e chiedete une carafe d’eau: l’acqua del rubinetto è gratis. Molte cucine chiudono tra le 13:30 e le 14:30.' },
+  /* ---------------- 5f. INFORMAZIONI PER TUTTO IL VIAGGIO ---------------- */
+  { luogo: 'generale', tipo: 'info', nome: 'Cosa mettere nello zaino',
+    testo: 'Carta d’identità valida, tessera sanitaria europea, giacca pesante, scarpe comode che tengano l’acqua, borraccia, caricabatterie. Di giorno ci sono pochi gradi sopra lo zero, di notte si può gelare.' },
+  { luogo: 'generale', tipo: 'info', nome: 'Domenica: pranzo al sacco',
+    testo: 'Si riparte da Lucerna alle 11:45 e si arriva a Riquewihr alle 14:30, senza un pranzo in programma. Portate i panini da casa: a Lucerna la domenica quasi tutto è chiuso.' },
+  { luogo: 'generale', tipo: 'info', nome: 'Quanti soldi portare',
+    testo: 'Le cene sono in hotel; restano da pagare i pranzi di lunedì e martedì, merende e ricordi. Nei locali chiedete une carafe d’eau: l’acqua del rubinetto è gratis.' },
   { luogo: 'generale', tipo: 'info', nome: 'Emergenze: 112',
-    testo: 'Vale sia in Svizzera sia in Francia. Portate la tessera sanitaria europea e controllate il roaming: la Svizzera è fuori dall’Unione e spesso si paga a parte.' },
+    testo: 'Vale sia in Svizzera sia in Francia. I numeri degli accompagnatori scriveteli nelle note private, in fondo all’itinerario.' },
 ];
 
 /* =============================================================================
   SEZIONE 6 - L'ITINERARIO
   Un blocco { } per ogni giorno. Dentro "passi" ogni riga è:
-      ['Titolo del passo', 'Spiegazione'],
+      ['ora', 'Titolo del passo', 'Spiegazione'],
+  Se un orario non è fissato lascia vuoto: ''
+
+  ATTENZIONE: questa pagina è pubblica. Non scrivere qui nomi, numeri di
+  telefono personali, hotel o punto di ritrovo: vanno nelle note private,
+  che restano solo sul telefono di chi le scrive.
 ============================================================================= */
 const ITINERARIO = [
-  { giorno: 'Giorno 1: Lucerna', sotto: 'La sera in treno fino a Colmar',
+  { giorno: 'Domenica 3 gennaio', sotto: 'Lucerna, Riquewihr, Munster',
     passi: [
-      ['Kapellbrücke e città vecchia', 'Presto, prima dei gruppi. Tutto gratis e a piedi.'],
-      ['Leone e mura della Musegg', 'Le torri aprono solo da aprile a inizio novembre.'],
-      ['Pranzo da asporto', 'Twiny Station o Coop, poi in riva al lago.'],
-      ['Treno per Colmar', 'Cambio a Basilea, poco più di due ore. Avvisate l’ostello se arrivate tardi.'],
+      ['05:30', 'Ritrovo e partenza', 'Massima puntualità. Pranzo al sacco e documento nello zaino.'],
+      ['', 'Prima della Svizzera: dati spenti', 'Togliete la connessione dati fino all’ingresso in Francia.'],
+      ['09:15', 'Lucerna, tempo libero', 'Circa un’ora e mezza: Kapellbrücke, città vecchia, Leone.'],
+      ['10:45', 'S. Messa', 'Ci si sposta insieme verso la chiesa.'],
+      ['11:45', 'Partenza per Riquewihr', 'Pranzo al sacco lungo la strada.'],
+      ['14:30', 'Riquewihr, tempo libero', 'Prima le vigne con la luce, poi il borgo e una merenda.'],
+      ['16:45', 'Partenza per Munster', 'Arrivo in hotel verso le 17:30.'],
+      ['20:00', 'Cena in hotel', ''],
     ] },
-  { giorno: 'Giorno 2: Riquewihr e Strasburgo', sotto: 'Bus al mattino, treno al pomeriggio',
+  { giorno: 'Lunedì 4 gennaio', sotto: 'Strasburgo',
     passi: [
-      ['Bus per Riquewihr', 'Fate la spesa a Colmar e controllate subito l’orario di ritorno.'],
-      ['Borgo, vigne e picnic', 'La vista dai filari è gratis.'],
-      ['Treno per Strasburgo', 'Da Colmar, poco più di mezz’ora.'],
-      ['Cattedrale, Petite France, Barrage Vauban', 'Tutto gratis. Si gira a piedi.'],
-      ['Tarte flambée e ritorno a Colmar', 'Controllate l’ultimo treno della sera.'],
+      ['07:30', 'Colazione', 'Controllate di avere la carta d’identità.'],
+      ['08:15', 'Partenza per Strasburgo', ''],
+      ['09:30', 'Parlamento europeo', 'Visita guidata in inglese. Ingresso Louise Weiss.'],
+      ['', 'Trasferimento in centro e pranzo libero', 'Restate vicino alla cattedrale: Flam’s è a due passi.'],
+      ['14:15', 'S. Messa in cattedrale', 'Arrivate qualche minuto prima.'],
+      ['', 'Tempo libero', 'Subito il Barrage Vauban, che chiude alle 16, poi la Petite France.'],
+      ['18:00', 'Ritorno in hotel', ''],
+      ['20:00', 'Cena in hotel', ''],
     ] },
-  { giorno: 'Giorno 3: Munster e Colmar', sotto: 'Mattina in valle, pomeriggio in città',
+  { giorno: 'Martedì 5 gennaio', sotto: 'Colmar e rientro',
     passi: [
-      ['Treno per Munster', 'Una ventina di minuti. Cicogne e abbazia.'],
-      ['Pranzo in panetteria', 'Attenzione: domenica e lunedì molte sono chiuse.'],
-      ['Colmar a piedi', 'Petite Venise e giro delle case antiche.'],
-      ['Museo Unterlinden, se resta budget', 'Chiuso il martedì, ultimo ingresso 17:30.'],
+      ['08:00', 'Colazione', 'Valigie pronte e camere lasciate libere.'],
+      ['09:00', 'Partenza per Colmar', 'Petite Venise e giro delle case antiche.'],
+      ['11:30', 'S. Messa a San Martino', 'Collegiata, 18 Place de la Cathédrale.'],
+      ['', 'Pranzo libero', 'Mercato coperto oppure una winstub.'],
+      ['', 'Partenza per il rientro', 'Nel pomeriggio, con soste. Arrivo in serata.'],
+      ['', 'In Svizzera: dati spenti', 'Di nuovo, fino all’ingresso in Italia.'],
     ] },
 ];
 
@@ -481,7 +477,7 @@ const SPARTITI = [
 /* =============================================================================
   SEZIONE 8 - FUNZIONI DI BASE E MEMORIA DEL TELEFONO
   Dove finiscono i dati:
-    localStorage  preferiti, filtri, tappe spuntate (dati piccoli)
+    localStorage  preferiti, filtri, tappe spuntate, note private (dati piccoli)
     Cache         pagina, lettore PDF, spartiti del sito (vedi anche sw.js)
     IndexedDB     spartiti aggiunti dal telefono: sono troppo pesanti per
                   localStorage, che si ferma a circa 5 MB
@@ -575,14 +571,16 @@ $('cerca').addEventListener('input', disegnaLista);
   SEZIONE 11 - ITINERARIO
 ============================================================================= */
 let fatti = memoria.leggi('fatti', []);
-$('giorni').innerHTML = ITINERARIO.map(g => `<section class="giorno"><h3>${pulito(g.giorno)}</h3><p>${pulito(g.sotto)}</p>${g.passi.map(([t, d]) => {
+$('giorni').innerHTML = ITINERARIO.map(g => `<section class="giorno"><h3>${pulito(g.giorno)}</h3><p>${pulito(g.sotto)}</p>${g.passi.map(([ora, t, d]) => {
   const c = pulito(g.giorno + '/' + t);
-  return `<label class="passo"><input type="checkbox" data-passo="${c}"${fatti.includes(g.giorno + '/' + t) ? ' checked' : ''}><span><b>${pulito(t)}</b>${pulito(d)}</span></label>`;
+  return `<label class="passo"><input type="checkbox" data-passo="${c}"${fatti.includes(g.giorno + '/' + t) ? ' checked' : ''}><span><b>${ora ? `<time>${pulito(ora)}</time>` : ''}${pulito(t)}</b>${pulito(d)}</span></label>`;
 }).join('')}</section>`).join('');
 $('giorni').addEventListener('change', () => {
   fatti = [...document.querySelectorAll('[data-passo]:checked')].map(i => i.dataset.passo);
   memoria.salva('fatti', fatti);
 });
+$('note').value = memoria.leggi('note', '');
+$('note').addEventListener('input', () => memoria.salva('note', $('note').value));
 
 /* =============================================================================
   SEZIONE 12 - SPARTITI
