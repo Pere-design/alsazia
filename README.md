@@ -1,12 +1,13 @@
-# Alsazia 
+# Alsazia low cost
 
+Guida di viaggio per telefono che funziona offline.
 
 ## Pubblicare su GitHub Pages
 
 1. Crea un repository pubblico.
 2. **Add file > Upload files**: carica tutti i file, senza metterli in una cartella, e conferma con **Commit changes**.
 3. **Settings > Pages**: in *Branch* scegli `main` e `/ (root)`, poi **Save**.
-4. Dopo qualche minuto il sito è su `https://pere-design.github.io/alsazia/`.
+4. Dopo qualche minuto il sito è su `https://TUO-NOME.github.io/NOME-REPOSITORY/`.
 
 ## Modificare i contenuti
 
